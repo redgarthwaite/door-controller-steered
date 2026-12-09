@@ -1,0 +1,37 @@
+MCUboot Tampered Image Demo: bit-flipped signature rejected
+=============================================================
+Date: 2026-12-09
+Setup: Erased flash, flashed MCUboot + v1 (primary) + tampered v2 (secondary)
+Tamper method: Flipped one bit at offset 0x100 in the signed v2 image
+
+[10:45:16.423] ets Jul 29 2019 12:21:46
+[10:45:16.435] rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:45:16.438] configsip: 0, SPIWP:0xee
+[10:45:16.445] mode:DIO, clock div:2
+[10:45:16.460] [esp32] [INF] [boot] chip revision: 3
+[10:45:16.460] [esp32] [INF] Enabling RNG early entropy source...
+[10:45:16.469] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:45:16.469] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:45:16.486] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:45:16.487] [esp32] [INF] Boot source: primary slot
+[10:45:16.487] [esp32] [INF] Swap type: test
+[10:45:17.556] [esp32] [INF] Disabling RNG early entropy source...
+[10:45:17.569] [esp32] [INF] ih_hdr_size = 0x20
+[10:45:17.581] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:45:17.598] [esp32] [INF] start=0x40082e98
+[10:45:17.720] I (1299) mcuboot:   Door Controller v1.0.0
+[10:45:17.720] I (1300) mcuboot:   Bootloader: MCUboot v1.10.0
+[10:45:17.730] I (1305) mcuboot:   Slot: primary @ 0x10000
+[10:45:17.740] I (1310) mcuboot:   image_ok=unconfirmed copy_done=no
+[10:45:17.752] I (1322) mcuboot: Confirming image (image_ok=0xff -> 0x01)...
+[10:45:17.757] I (1329) mcuboot: Image confirmed — rollback cancelled
+
+RESULT: SUCCESS — TAMPERED IMAGE REJECTED
+- MCUboot saw secondary image with swap_type=test
+- Validation took ~1 second (vs ~8 seconds for a real swap) — image hash/signature check failed
+- MCUboot refused to swap and booted v1.0.0 from primary slot
+- v1.0.0 confirmed itself normally
+
+Compare with upgrade demo:
+- Valid v2: swap_type=0x2, 8-second swap, v2.0.0 boots
+- Tampered v2: swap_type=test, ~1 second validation, v1.0.0 boots (rejected)

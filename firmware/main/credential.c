@@ -9,8 +9,8 @@
 #define PN532_SDA_PIN    21
 #define PN532_SCL_PIN    22
 #define PN532_I2C_ADDR   0x24
-#define PN532_I2C_FREQ   100000
-#define PN532_TIMEOUT_MS 100
+#define PN532_I2C_FREQ   50000
+#define PN532_TIMEOUT_MS 500
 
 static const char *TAG = "credential";
 
@@ -97,6 +97,9 @@ static int pn532_read_response(uint8_t *resp, uint8_t resp_size)
     if (err != ESP_OK)
         return -1;
 
+    /* Dump raw bytes for debugging */
+    ESP_LOG_BUFFER_HEX_LEVEL(TAG, raw, read_len, ESP_LOG_INFO);
+
     /* Skip ready byte (raw[0]), find start code 0x00 0xFF */
     int offset = 1;
     while (offset < read_len - 1) {
@@ -131,18 +134,30 @@ static void pn532_wakeup(void)
     i2c_master_stop(handle);
     i2c_master_cmd_begin(PN532_I2C_PORT, handle, pdMS_TO_TICKS(PN532_TIMEOUT_MS));
     i2c_cmd_link_delete(handle);
-    vTaskDelay(pdMS_TO_TICKS(100));
+    vTaskDelay(pdMS_TO_TICKS(500));
 }
 
 static bool pn532_get_firmware_version(void)
 {
     uint8_t cmd[] = {0x02};
-    if (pn532_write_command(cmd, sizeof(cmd)) != ESP_OK)
+    esp_err_t err = pn532_write_command(cmd, sizeof(cmd));
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "FW cmd write failed: %s", esp_err_to_name(err));
         return false;
-    if (!pn532_wait_ready(1000))
+    }
+    if (!pn532_wait_ready(1000)) {
+        ESP_LOGW(TAG, "FW cmd: PN532 not ready after 1000ms");
         return false;
+    }
     uint8_t resp[12];
     int len = pn532_read_response(resp, sizeof(resp));
+    if (len < 0) {
+        ESP_LOGW(TAG, "FW cmd: read_response failed");
+        return false;
+    }
+    ESP_LOGI(TAG, "FW resp len=%d data: %02X %02X %02X %02X",
+             len, len > 0 ? resp[0] : 0, len > 1 ? resp[1] : 0,
+             len > 2 ? resp[2] : 0, len > 3 ? resp[3] : 0);
     if (len >= 4 && resp[0] == 0x03) {
         ESP_LOGI(TAG, "PN532 firmware: IC=0x%02X ver=%d.%d",
                  resp[1], resp[2], resp[3]);
@@ -187,6 +202,51 @@ static bool pn532_init(void)
 
 void credential_task(void *arg)
 {
+    credential_evt_queue = xQueueCreate(4, sizeof(credential_event_t));
+
+    vTaskDelay(pdMS_TO_TICKS(1000));
+
+    /* I2C bus recovery BEFORE driver install: bit-bang SCL to unstick a hung slave */
+    {
+        gpio_config_t scl_cfg = {
+            .pin_bit_mask = (1ULL << PN532_SCL_PIN),
+            .mode = GPIO_MODE_OUTPUT_OD,
+            .pull_up_en = GPIO_PULLUP_ENABLE,
+        };
+        gpio_config(&scl_cfg);
+        gpio_config_t sda_cfg = {
+            .pin_bit_mask = (1ULL << PN532_SDA_PIN),
+            .mode = GPIO_MODE_OUTPUT_OD,
+            .pull_up_en = GPIO_PULLUP_ENABLE,
+        };
+        gpio_config(&sda_cfg);
+
+        gpio_set_level(PN532_SDA_PIN, 1);
+        gpio_set_level(PN532_SCL_PIN, 1);
+        esp_rom_delay_us(50);
+
+        ESP_LOGI(TAG, "Pre-recovery: SDA=%d SCL=%d",
+                 gpio_get_level(PN532_SDA_PIN), gpio_get_level(PN532_SCL_PIN));
+
+        for (int i = 0; i < 20; i++) {
+            gpio_set_level(PN532_SCL_PIN, 0);
+            esp_rom_delay_us(50);
+            gpio_set_level(PN532_SCL_PIN, 1);
+            esp_rom_delay_us(50);
+        }
+        /* Send STOP: SDA low->high while SCL is high */
+        gpio_set_level(PN532_SDA_PIN, 0);
+        esp_rom_delay_us(50);
+        gpio_set_level(PN532_SCL_PIN, 1);
+        esp_rom_delay_us(50);
+        gpio_set_level(PN532_SDA_PIN, 1);
+        esp_rom_delay_us(50);
+
+        ESP_LOGI(TAG, "Post-recovery: SDA=%d SCL=%d",
+                 gpio_get_level(PN532_SDA_PIN), gpio_get_level(PN532_SCL_PIN));
+    }
+
+    /* Now install I2C driver */
     i2c_config_t i2c_cfg = {
         .mode = I2C_MODE_MASTER,
         .sda_io_num = PN532_SDA_PIN,
@@ -198,10 +258,7 @@ void credential_task(void *arg)
     ESP_ERROR_CHECK(i2c_param_config(PN532_I2C_PORT, &i2c_cfg));
     ESP_ERROR_CHECK(i2c_driver_install(PN532_I2C_PORT, I2C_MODE_MASTER,
                                         0, 0, 0));
-
-    credential_evt_queue = xQueueCreate(4, sizeof(credential_event_t));
-
-    vTaskDelay(pdMS_TO_TICKS(1000));
+    ESP_LOGI(TAG, "I2C bus recovery done, driver installed");
 
     /* Check I2C line levels before scan */
     int sda_level = gpio_get_level(PN532_SDA_PIN);
@@ -224,6 +281,31 @@ void credential_task(void *arg)
         if (ret == ESP_OK) {
             ESP_LOGI(TAG, "I2C device found at 0x%02X", addr);
         }
+    }
+
+    /* Raw I2C write test: send a single data byte to 0x24 */
+    {
+        i2c_cmd_handle_t test = i2c_cmd_link_create();
+        i2c_master_start(test);
+        i2c_master_write_byte(test, (PN532_I2C_ADDR << 1) | I2C_MASTER_WRITE, true);
+        i2c_master_write_byte(test, 0x00, true);
+        i2c_master_stop(test);
+        esp_err_t ret = i2c_master_cmd_begin(PN532_I2C_PORT, test, pdMS_TO_TICKS(1000));
+        i2c_cmd_link_delete(test);
+        ESP_LOGI(TAG, "Raw 1-byte write to 0x24: %s", esp_err_to_name(ret));
+    }
+
+    /* Raw I2C read test: read 1 byte from 0x24 */
+    {
+        uint8_t status = 0;
+        i2c_cmd_handle_t test = i2c_cmd_link_create();
+        i2c_master_start(test);
+        i2c_master_write_byte(test, (PN532_I2C_ADDR << 1) | I2C_MASTER_READ, true);
+        i2c_master_read_byte(test, &status, I2C_MASTER_NACK);
+        i2c_master_stop(test);
+        esp_err_t ret = i2c_master_cmd_begin(PN532_I2C_PORT, test, pdMS_TO_TICKS(1000));
+        i2c_cmd_link_delete(test);
+        ESP_LOGI(TAG, "Raw 1-byte read from 0x24: %s, status=0x%02X", esp_err_to_name(ret), status);
     }
 
     if (!pn532_init()) {

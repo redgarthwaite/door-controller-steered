@@ -6,6 +6,7 @@ idf_component_register(
          "ws_task.c"
          "led_mgr.c"
          "mcuboot_util.c"
+         "mcuboot_startup.c"
     INCLUDE_DIRS "."
     REQUIRES driver
              esp_wifi
@@ -19,4 +20,9 @@ idf_component_register(
              lwip
              bootloader_support
              app_update
+)
+
+target_link_libraries(${COMPONENT_LIB} INTERFACE
+    "-u mcuboot_entry_point"
+    "-u mcuboot_flash_meta"
 )

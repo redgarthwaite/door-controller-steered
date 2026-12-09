@@ -32,6 +32,7 @@ imgtool sign \
     --version "$VERSION" \
     --header-size 0x20 \
     --pad-header \
+    --pad \
     --slot-size 0x1C0000 \
     "$INPUT" "$OUTPUT"
 
