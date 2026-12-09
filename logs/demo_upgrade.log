@@ -1,0 +1,701 @@
+=== MCUboot Upgrade Demo ===
+Date: Wed Dec  9 09:33:48 PST 2026
+Port: COM3
+
+--- Step 1: Build and sign v1 (confirms itself) ---
+Building v1...
+stdin is not a tty
+Build exit code: 0
+
+Signing v1...
+image.py: sign the payload
+Signed image written to: build/app-v1-signed.bin
+Sign exit code: 0
+-rw-r--r-- 1 michael 197121 900128 Dec  9 09:33 build/app-v1-signed.bin
+
+--- Step 2: Flash MCUboot + v1 ---
+Flashing bootloader to 0x0...
+esptool.py v3.1-dev
+Serial port COM3
+Connecting.......
+Detecting chip type... ESP32
+Chip is ESP32-D0WD-V3 (revision 3)
+Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
+Crystal is 40MHz
+MAC: 7c:d5:44:36:b7:b8
+Uploading stub...
+Running stub...
+Stub running...
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00008fff...
+Compressed 36192 bytes to 25154...
+Writing at 0x00000000... (50 %)
+Writing at 0x0000593f... (100 %)
+Wrote 36192 bytes (25154 compressed) at 0x00000000 in 2.4 seconds (effective 118.4 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+Bootloader flash exit: 0
+Flashing v1 to primary slot at 0x10000...
+esptool.py v3.1-dev
+Serial port COM3
+Connecting......
+Detecting chip type... ESP32
+Chip is ESP32-D0WD-V3 (revision 3)
+Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
+Crystal is 40MHz
+MAC: 7c:d5:44:36:b7:b8
+Uploading stub...
+Running stub...
+Stub running...
+Configuring flash size...
+Flash will be erased from 0x00010000 to 0x000ebfff...
+Compressed 900128 bytes to 572206...
+Writing at 0x00010000... (2 %)
+Writing at 0x0001b9a9... (5 %)
+Writing at 0x0002727d... (8 %)
+Writing at 0x000323d1... (11 %)
+Writing at 0x0003995b... (14 %)
+Writing at 0x0003f14f... (17 %)
+Writing at 0x0004521a... (20 %)
+Writing at 0x0004ae48... (22 %)
+Writing at 0x0005040a... (25 %)
+Writing at 0x00055ce7... (28 %)
+Writing at 0x0005bc40... (31 %)
+Writing at 0x0006142f... (34 %)
+Writing at 0x00066994... (37 %)
+Writing at 0x0006c223... (40 %)
+Writing at 0x00071b95... (42 %)
+Writing at 0x00077cf6... (45 %)
+Writing at 0x0007d49f... (48 %)
+Writing at 0x00082e10... (51 %)
+Writing at 0x000893e8... (54 %)
+Writing at 0x0008ede5... (57 %)
+Writing at 0x00094413... (60 %)
+Writing at 0x00099606... (62 %)
+Writing at 0x0009ebd4... (65 %)
+Writing at 0x000a3e51... (68 %)
+Writing at 0x000a9583... (71 %)
+Writing at 0x000aec01... (74 %)
+Writing at 0x000b4512... (77 %)
+Writing at 0x000ba296... (80 %)
+Writing at 0x000bf9ea... (82 %)
+Writing at 0x000c53d4... (85 %)
+Writing at 0x000cb9f4... (88 %)
+Writing at 0x000d37ec... (91 %)
+Writing at 0x000dafbd... (94 %)
+Writing at 0x000e13f8... (97 %)
+Writing at 0x000e6af0... (100 %)
+Wrote 900128 bytes (572206 compressed) at 0x00010000 in 50.6 seconds (effective 142.3 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+v1 flash exit: 0
+
+--- Step 3: Verify v1 boots ---
+Reading serial for 15 seconds...
+Capturing from COM3 at 115200 baud for 15s...
+[09:35:05.833] ets Jul 29 2019 12:21:46
+[09:35:05.833] 
+[09:35:05.837] rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:05.877] invalid header: 0x65746972
+[09:35:05.922] invalid header: 0x65746972
+[09:35:05.967] invalid header: 0x65746972
+[09:35:06.012] invalid header: 0x65746972
+[09:35:06.056] invalid header: 0x65746972
+[09:35:06.100] invalid header: 0x65746972
+[09:35:06.145] invalid header: 0x65746972
+[09:35:06.171] ets Jul 29 2019 12:21:46
+[09:35:06.171] 
+[09:35:06.175] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:06.214] invalid header: 0x65746972
+[09:35:06.259] invalid header: 0x65746972
+[09:35:06.302] invalid header: 0x65746972
+[09:35:06.347] invalid header: 0x65746972
+[09:35:06.391] invalid header: 0x65746972
+[09:35:06.437] invalid header: 0x65746972
+[09:35:06.481] invalid header: 0x65746972
+[09:35:06.508] ets Jul 29 2019 12:21:46
+[09:35:06.508] 
+[09:35:06.513] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:06.550] invalid header: 0x65746972
+[09:35:06.595] invalid header: 0x65746972
+[09:35:06.639] invalid header: 0x65746972
+[09:35:06.682] invalid header: 0x65746972
+[09:35:06.728] invalid header: 0x65746972
+[09:35:06.772] invalid header: 0x65746972
+[09:35:06.816] invalid header: 0x65746972
+[09:35:06.843] ets Jul 29 2019 12:21:46
+[09:35:06.843] 
+[09:35:06.847] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:06.884] invalid header: 0x65746972
+[09:35:06.931] invalid header: 0x65746972
+[09:35:06.975] invalid header: 0x65746972
+[09:35:07.019] invalid header: 0x65746972
+[09:35:07.064] invalid header: 0x65746972
+[09:35:07.108] invalid header: 0x65746972
+[09:35:07.153] invalid header: 0x65746972
+[09:35:07.179] ets Jul 29 2019 12:21:46
+[09:35:07.179] 
+[09:35:07.183] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:07.223] invalid header: 0x65746972
+[09:35:07.267] invalid header: 0x65746972
+[09:35:07.311] invalid header: 0x65746972
+[09:35:07.355] invalid header: 0x65746972
+[09:35:07.400] invalid header: 0x65746972
+[09:35:07.445] invalid header: 0x65746972
+[09:35:07.489] invalid header: 0x65746972
+[09:35:07.515] ets Jul 29 2019 12:21:46
+[09:35:07.515] 
+[09:35:07.519] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:07.559] invalid header: 0x65746972
+[09:35:07.603] invalid header: 0x65746972
+[09:35:07.647] invalid header: 0x65746972
+[09:35:07.692] invalid header: 0x65746972
+[09:35:07.736] invalid header: 0x65746972
+[09:35:07.780] invalid header: 0x65746972
+[09:35:07.824] invalid header: 0x65746972
+[09:35:07.851] ets Jul 29 2019 12:21:46
+[09:35:07.851] 
+[09:35:07.853] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:07.894] invalid header: 0x65746972
+[09:35:07.939] invalid header: 0x65746972
+[09:35:07.983] invalid header: 0x65746972
+[09:35:08.029] invalid header: 0x65746972
+[09:35:08.072] invalid header: 0x65746972
+[09:35:08.116] invalid header: 0x65746972
+[09:35:08.161] invalid header: 0x65746972
+[09:35:08.188] ets Jul 29 2019 12:21:46
+[09:35:08.188] 
+[09:35:08.193] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:08.231] invalid header: 0x65746972
+[09:35:08.275] invalid header: 0x65746972
+[09:35:08.319] invalid header: 0x65746972
+[09:35:08.365] invalid header: 0x65746972
+[09:35:08.408] invalid header: 0x65746972
+[09:35:08.452] invalid header: 0x65746972
+[09:35:08.496] invalid header: 0x65746972
+[09:35:08.523] ets Jul 29 2019 12:21:46
+[09:35:08.523] 
+[09:35:08.525] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:08.565] invalid header: 0x65746972
+[09:35:08.611] invalid header: 0x65746972
+[09:35:08.655] invalid header: 0x65746972
+[09:35:08.699] invalid header: 0x65746972
+[09:35:08.744] invalid header: 0x65746972
+[09:35:08.788] invalid header: 0x65746972
+[09:35:08.833] invalid header: 0x65746972
+[09:35:08.859] ets Jul 29 2019 12:21:46
+[09:35:08.859] 
+[09:35:08.862] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:08.902] invalid header: 0x65746972
+[09:35:08.947] invalid header: 0x65746972
+[09:35:08.991] invalid header: 0x65746972
+[09:35:09.035] invalid header: 0x65746972
+[09:35:09.080] invalid header: 0x65746972
+[09:35:09.124] invalid header: 0x65746972
+[09:35:09.169] invalid header: 0x65746972
+[09:35:09.195] ets Jul 29 2019 12:21:46
+[09:35:09.195] 
+[09:35:09.199] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:09.238] invalid header: 0x65746972
+[09:35:09.283] invalid header: 0x65746972
+[09:35:09.327] invalid header: 0x65746972
+[09:35:09.371] invalid header: 0x65746972
+[09:35:09.416] invalid header: 0x65746972
+[09:35:09.461] invalid header: 0x65746972
+[09:35:09.504] invalid header: 0x65746972
+[09:35:09.531] ets Jul 29 2019 12:21:46
+[09:35:09.532] 
+[09:35:09.537] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:09.574] invalid header: 0x65746972
+[09:35:09.619] invalid header: 0x65746972
+[09:35:09.663] invalid header: 0x65746972
+[09:35:09.706] invalid header: 0x65746972
+[09:35:09.752] invalid header: 0x65746972
+[09:35:09.797] invalid header: 0x65746972
+[09:35:09.840] invalid header: 0x65746972
+[09:35:09.867] ets Jul 29 2019 12:21:46
+[09:35:09.867] 
+[09:35:09.872] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:09.910] invalid header: 0x65746972
+[09:35:09.955] invalid header: 0x65746972
+[09:35:09.999] invalid header: 0x65746972
+[09:35:10.043] invalid header: 0x65746972
+[09:35:10.088] invalid header: 0x65746972
+[09:35:10.132] invalid header: 0x65746972
+[09:35:10.177] invalid header: 0x65746972
+[09:35:10.203] ets Jul 29 2019 12:21:46
+[09:35:10.204] 
+[09:35:10.209] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:10.245] invalid header: 0x65746972
+[09:35:10.291] invalid header: 0x65746972
+[09:35:10.334] invalid header: 0x65746972
+[09:35:10.379] invalid header: 0x65746972
+[09:35:10.424] invalid header: 0x65746972
+[09:35:10.468] invalid header: 0x65746972
+[09:35:10.512] invalid header: 0x65746972
+[09:35:10.538] ets Jul 29 2019 12:21:46
+[09:35:10.538] 
+[09:35:10.543] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:10.582] invalid header: 0x65746972
+[09:35:10.626] invalid header: 0x65746972
+[09:35:10.669] invalid header: 0x65746972
+[09:35:10.715] invalid header: 0x65746972
+[09:35:10.759] invalid header: 0x65746972
+[09:35:10.803] invalid header: 0x65746972
+[09:35:10.848] invalid header: 0x65746972
+[09:35:10.874] ets Jul 29 2019 12:21:46
+[09:35:10.875] 
+[09:35:10.879] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:10.917] invalid header: 0x65746972
+[09:35:10.962] invalid header: 0x65746972
+[09:35:11.007] invalid header: 0x65746972
+[09:35:11.051] invalid header: 0x65746972
+[09:35:11.095] invalid header: 0x65746972
+[09:35:11.139] invalid header: 0x65746972
+[09:35:11.185] invalid header: 0x65746972
+[09:35:11.210] ets Jul 29 2019 12:21:46
+[09:35:11.210] 
+[09:35:11.215] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:11.254] invalid header: 0x65746972
+[09:35:11.298] invalid header: 0x65746972
+[09:35:11.342] invalid header: 0x65746972
+[09:35:11.387] invalid header: 0x65746972
+[09:35:11.432] invalid header: 0x65746972
+[09:35:11.476] invalid header: 0x65746972
+[09:35:11.520] invalid header: 0x65746972
+[09:35:11.546] ets Jul 29 2019 12:21:46
+[09:35:11.546] 
+[09:35:11.550] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:11.589] invalid header: 0x65746972
+[09:35:11.634] invalid header: 0x65746972
+[09:35:11.678] invalid header: 0x65746972
+[09:35:11.723] invalid header: 0x65746972
+[09:35:11.767] invalid header: 0x65746972
+[09:35:11.811] invalid header: 0x65746972
+[09:35:11.856] invalid header: 0x65746972
+[09:35:11.880] ets Jul 29 2019 12:21:46
+[09:35:11.880] 
+[09:35:11.884] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:11.925] invalid header: 0x65746972
+[09:35:11.970] invalid header: 0x65746972
+[09:35:12.014] invalid header: 0x65746972
+[09:35:12.059] invalid header: 0x65746972
+[09:35:12.103] invalid header: 0x65746972
+[09:35:12.147] invalid header: 0x65746972
+[09:35:12.192] invalid header: 0x65746972
+[09:35:12.218] ets Jul 29 2019 12:21:46
+[09:35:12.219] 
+[09:35:12.224] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:12.261] invalid header: 0x65746972
+[09:35:12.306] invalid header: 0x65746972
+[09:35:12.348] invalid header: 0x65746972
+[09:35:12.395] invalid header: 0x65746972
+[09:35:12.439] invalid header: 0x65746972
+[09:35:12.483] invalid header: 0x65746972
+[09:35:12.527] invalid header: 0x65746972
+[09:35:12.554] ets Jul 29 2019 12:21:46
+[09:35:12.555] 
+[09:35:12.560] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:12.597] invalid header: 0x65746972
+[09:35:12.642] invalid header: 0x65746972
+[09:35:12.686] invalid header: 0x65746972
+[09:35:12.730] invalid header: 0x65746972
+[09:35:12.775] invalid header: 0x65746972
+[09:35:12.818] invalid header: 0x65746972
+[09:35:12.861] invalid header: 0x65746972
+[09:35:12.887] ets Jul 29 2019 12:21:46
+[09:35:12.887] 
+[09:35:12.891] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:12.931] invalid header: 0x65746972
+[09:35:12.975] invalid header: 0x65746972
+[09:35:13.019] invalid header: 0x65746972
+[09:35:13.064] invalid header: 0x65746972
+[09:35:13.108] invalid header: 0x65746972
+[09:35:13.152] invalid header: 0x65746972
+[09:35:13.197] invalid header: 0x65746972
+[09:35:13.223] ets Jul 29 2019 12:21:46
+[09:35:13.223] 
+[09:35:13.227] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:13.266] invalid header: 0x65746972
+[09:35:13.311] invalid header: 0x65746972
+[09:35:13.356] invalid header: 0x65746972
+[09:35:13.400] invalid header: 0x65746972
+[09:35:13.445] invalid header: 0x65746972
+[09:35:13.488] invalid header: 0x65746972
+[09:35:13.533] invalid header: 0x65746972
+[09:35:13.559] ets Jul 29 2019 12:21:46
+[09:35:13.559] 
+[09:35:13.563] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:13.602] invalid header: 0x65746972
+[09:35:13.647] invalid header: 0x65746972
+[09:35:13.691] invalid header: 0x65746972
+[09:35:13.735] invalid header: 0x65746972
+[09:35:13.780] invalid header: 0x65746972
+[09:35:13.824] invalid header: 0x65746972
+[09:35:13.868] invalid header: 0x65746972
+[09:35:13.895] ets Jul 29 2019 12:21:46
+[09:35:13.895] 
+[09:35:13.899] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:13.938] invalid header: 0x65746972
+[09:35:13.983] invalid header: 0x65746972
+[09:35:14.027] invalid header: 0x65746972
+[09:35:14.072] invalid header: 0x65746972
+[09:35:14.116] invalid header: 0x65746972
+[09:35:14.160] invalid header: 0x65746972
+[09:35:14.204] invalid header: 0x65746972
+[09:35:14.231] ets Jul 29 2019 12:21:46
+[09:35:14.231] 
+[09:35:14.235] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:14.274] invalid header: 0x65746972
+[09:35:14.318] invalid header: 0x65746972
+[09:35:14.363] invalid header: 0x65746972
+[09:35:14.407] invalid header: 0x65746972
+[09:35:14.451] invalid header: 0x65746972
+[09:35:14.496] invalid header: 0x65746972
+[09:35:14.540] invalid header: 0x65746972
+[09:35:14.567] ets Jul 29 2019 12:21:46
+[09:35:14.567] 
+[09:35:14.571] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:14.610] invalid header: 0x65746972
+[09:35:14.655] invalid header: 0x65746972
+[09:35:14.698] invalid header: 0x65746972
+[09:35:14.743] invalid header: 0x65746972
+[09:35:14.788] invalid header: 0x65746972
+[09:35:14.832] invalid header: 0x65746972
+[09:35:14.876] invalid header: 0x65746972
+[09:35:14.902] ets Jul 29 2019 12:21:46
+[09:35:14.902] 
+[09:35:14.906] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:14.946] invalid header: 0x65746972
+[09:35:14.990] invalid header: 0x65746972
+[09:35:15.034] invalid header: 0x65746972
+[09:35:15.078] invalid header: 0x65746972
+[09:35:15.123] invalid header: 0x65746972
+[09:35:15.167] invalid header: 0x65746972
+[09:35:15.212] invalid header: 0x65746972
+[09:35:15.238] ets Jul 29 2019 12:21:46
+[09:35:15.238] 
+[09:35:15.242] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:15.281] invalid header: 0x65746972
+[09:35:15.326] invalid header: 0x65746972
+[09:35:15.370] invalid header: 0x65746972
+[09:35:15.414] invalid header: 0x65746972
+[09:35:15.459] invalid header: 0x65746972
+[09:35:15.503] invalid header: 0x65746972
+[09:35:15.548] invalid header: 0x65746972
+[09:35:15.574] ets Jul 29 2019 12:21:46
+[09:35:15.574] 
+[09:35:15.578] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:15.618] invalid header: 0x65746972
+[09:35:15.662] invalid header: 0x65746972
+[09:35:15.706] invalid header: 0x65746972
+[09:35:15.751] invalid header: 0x65746972
+[09:35:15.795] invalid header: 0x65746972
+[09:35:15.839] invalid header: 0x65746972
+[09:35:15.884] invalid header: 0x65746972
+[09:35:15.910] ets Jul 29 2019 12:21:46
+[09:35:15.910] 
+[09:35:15.914] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:15.953] invalid header: 0x65746972
+[09:35:15.997] invalid header: 0x65746972
+[09:35:16.041] invalid header: 0x65746972
+[09:35:16.086] invalid header: 0x65746972
+[09:35:16.131] invalid header: 0x65746972
+[09:35:16.175] invalid header: 0x65746972
+[09:35:16.219] invalid header: 0x65746972
+[09:35:16.245] ets Jul 29 2019 12:21:46
+[09:35:16.245] 
+[09:35:16.249] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:16.288] invalid header: 0x65746972
+[09:35:16.333] invalid header: 0x65746972
+[09:35:16.377] invalid header: 0x65746972
+[09:35:16.422] invalid header: 0x65746972
+[09:35:16.466] invalid header: 0x65746972
+[09:35:16.510] invalid header: 0x65746972
+[09:35:16.554] invalid header: 0x65746972
+[09:35:16.581] ets Jul 29 2019 12:21:46
+[09:35:16.581] 
+[09:35:16.584] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:16.624] invalid header: 0x65746972
+[09:35:16.668] invalid header: 0x65746972
+[09:35:16.713] invalid header: 0x65746972
+[09:35:16.758] invalid header: 0x65746972
+[09:35:16.801] invalid header: 0x65746972
+[09:35:16.846] invalid header: 0x65746972
+[09:35:16.890] invalid header: 0x65746972
+[09:35:16.917] ets Jul 29 2019 12:21:46
+[09:35:16.917] 
+[09:35:16.920] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:16.960] invalid header: 0x65746972
+[09:35:17.005] invalid header: 0x65746972
+[09:35:17.049] invalid header: 0x65746972
+[09:35:17.093] invalid header: 0x65746972
+[09:35:17.137] invalid header: 0x65746972
+[09:35:17.182] invalid header: 0x65746972
+[09:35:17.226] invalid header: 0x65746972
+[09:35:17.252] ets Jul 29 2019 12:21:46
+[09:35:17.252] 
+[09:35:17.256] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:17.296] invalid header: 0x65746972
+[09:35:17.340] invalid header: 0x65746972
+[09:35:17.384] invalid header: 0x65746972
+[09:35:17.429] invalid header: 0x65746972
+[09:35:17.473] invalid header: 0x65746972
+[09:35:17.517] invalid header: 0x65746972
+[09:35:17.561] invalid header: 0x65746972
+[09:35:17.588] ets Jul 29 2019 12:21:46
+[09:35:17.588] 
+[09:35:17.592] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:17.631] invalid header: 0x65746972
+[09:35:17.676] invalid header: 0x65746972
+[09:35:17.719] invalid header: 0x65746972
+[09:35:17.764] invalid header: 0x65746972
+[09:35:17.808] invalid header: 0x65746972
+[09:35:17.853] invalid header: 0x65746972
+[09:35:17.897] invalid header: 0x65746972
+[09:35:17.923] ets Jul 29 2019 12:21:46
+[09:35:17.923] 
+[09:35:17.927] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:17.967] invalid header: 0x65746972
+[09:35:18.011] invalid header: 0x65746972
+[09:35:18.056] invalid header: 0x65746972
+[09:35:18.100] invalid header: 0x65746972
+[09:35:18.144] invalid header: 0x65746972
+[09:35:18.189] invalid header: 0x65746972
+[09:35:18.233] invalid header: 0x65746972
+[09:35:18.259] ets Jul 29 2019 12:21:46
+[09:35:18.259] 
+[09:35:18.263] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:18.303] invalid header: 0x65746972
+[09:35:18.347] invalid header: 0x65746972
+[09:35:18.391] invalid header: 0x65746972
+[09:35:18.436] invalid header: 0x65746972
+[09:35:18.480] invalid header: 0x65746972
+[09:35:18.524] invalid header: 0x65746972
+[09:35:18.568] invalid header: 0x65746972
+[09:35:18.595] ets Jul 29 2019 12:21:46
+[09:35:18.596] 
+[09:35:18.599] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:18.639] invalid header: 0x65746972
+[09:35:18.682] invalid header: 0x65746972
+[09:35:18.727] invalid header: 0x65746972
+[09:35:18.771] invalid header: 0x65746972
+[09:35:18.816] invalid header: 0x65746972
+[09:35:18.860] invalid header: 0x65746972
+[09:35:18.904] invalid header: 0x65746972
+[09:35:18.931] ets Jul 29 2019 12:21:46
+[09:35:18.931] 
+[09:35:18.934] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:18.974] invalid header: 0x65746972
+[09:35:19.019] invalid header: 0x65746972
+[09:35:19.063] invalid header: 0x65746972
+[09:35:19.108] invalid header: 0x65746972
+[09:35:19.152] invalid header: 0x65746972
+[09:35:19.196] invalid header: 0x65746972
+[09:35:19.240] invalid header: 0x65746972
+[09:35:19.266] ets Jul 29 2019 12:21:46
+[09:35:19.266] 
+[09:35:19.270] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:19.310] invalid header: 0x65746972
+[09:35:19.354] invalid header: 0x65746972
+[09:35:19.398] invalid header: 0x65746972
+[09:35:19.443] invalid header: 0x65746972
+[09:35:19.487] invalid header: 0x65746972
+[09:35:19.531] invalid header: 0x65746972
+[09:35:19.576] invalid header: 0x65746972
+[09:35:19.602] ets Jul 29 2019 12:21:46
+[09:35:19.603] 
+[09:35:19.606] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:19.645] invalid header: 0x65746972
+[09:35:19.690] invalid header: 0x65746972
+[09:35:19.734] invalid header: 0x65746972
+[09:35:19.779] invalid header: 0x65746972
+[09:35:19.822] invalid header: 0x65746972
+[09:35:19.867] invalid header: 0x65746972
+[09:35:19.912] invalid header: 0x65746972
+[09:35:19.937] ets Jul 29 2019 12:21:46
+[09:35:19.937] 
+[09:35:19.941] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:19.981] invalid header: 0x65746972
+[09:35:20.025] invalid header: 0x65746972
+[09:35:20.070] invalid header: 0x65746972
+[09:35:20.114] invalid header: 0x65746972
+[09:35:20.159] invalid header: 0x65746972
+[09:35:20.203] invalid header: 0x65746972
+[09:35:20.247] invalid header: 0x65746972
+[09:35:20.273] ets Jul 29 2019 12:21:46
+[09:35:20.273] 
+[09:35:20.277] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:20.316] invalid header: 0x65746972
+[09:35:20.361] invalid header: 0x65746972
+[09:35:20.405] invalid header: 0x65746972
+[09:35:20.450] invalid header: 0x65746972
+[09:35:20.494] invalid header: 0x65746972
+[09:35:20.538] invalid header: 0x65746972
+[09:35:20.583] invalid header: 0x65746972
+[09:35:20.609] ets Jul 29 2019 12:21:46
+[09:35:20.609] 
+[09:35:20.613] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:35:20.652] invalid header: 0x65746972
+[09:35:20.697] invalid header: 0x65746972
+[09:35:20.741] invalid header: 0x65746972
+[09:35:20.786] invalid header: 0x65746972
+[09:35:20.830] invalid header: 0x65746972
+
+--- Step 2 (retry): Flash MCUboot at 0x1000 + v1 at 0x10000 ---
+Flashing bootloader to 0x1000...
+esptool.py v3.1-dev
+Serial port COM3
+Connecting.....
+Detecting chip type... ESP32
+Chip is ESP32-D0WD-V3 (revision 3)
+Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
+Crystal is 40MHz
+MAC: 7c:d5:44:36:b7:b8
+Uploading stub...
+Running stub...
+Stub running...
+Configuring flash size...
+Flash will be erased from 0x00001000 to 0x00009fff...
+Compressed 36192 bytes to 25154...
+Writing at 0x00001000... (50 %)
+Writing at 0x0000693f... (100 %)
+Wrote 36192 bytes (25154 compressed) at 0x00001000 in 2.5 seconds (effective 117.9 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+Bootloader flash exit: 0
+Flashing v1 to primary slot at 0x10000...
+esptool.py v3.1-dev
+Serial port COM3
+Connecting....
+Detecting chip type... ESP32
+Chip is ESP32-D0WD-V3 (revision 3)
+Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
+Crystal is 40MHz
+MAC: 7c:d5:44:36:b7:b8
+Uploading stub...
+Running stub...
+Stub running...
+Configuring flash size...
+Flash will be erased from 0x00010000 to 0x000ebfff...
+Compressed 900128 bytes to 572206...
+Writing at 0x00010000... (2 %)
+Writing at 0x0001b9a9... (5 %)
+Writing at 0x0002727d... (8 %)
+Writing at 0x000323d1... (11 %)
+Writing at 0x0003995b... (14 %)
+Writing at 0x0003f14f... (17 %)
+Writing at 0x0004521a... (20 %)
+Writing at 0x0004ae48... (22 %)
+Writing at 0x0005040a... (25 %)
+Writing at 0x00055ce7... (28 %)
+Writing at 0x0005bc40... (31 %)
+Writing at 0x0006142f... (34 %)
+Writing at 0x00066994... (37 %)
+Writing at 0x0006c223... (40 %)
+Writing at 0x00071b95... (42 %)
+Writing at 0x00077cf6... (45 %)
+Writing at 0x0007d49f... (48 %)
+Writing at 0x00082e10... (51 %)
+Writing at 0x000893e8... (54 %)
+Writing at 0x0008ede5... (57 %)
+Writing at 0x00094413... (60 %)
+Writing at 0x00099606... (62 %)
+Writing at 0x0009ebd4... (65 %)
+Writing at 0x000a3e51... (68 %)
+Writing at 0x000a9583... (71 %)
+Writing at 0x000aec01... (74 %)
+Writing at 0x000b4512... (77 %)
+Writing at 0x000ba296... (80 %)
+Writing at 0x000bf9ea... (82 %)
+Writing at 0x000c53d4... (85 %)
+Writing at 0x000cb9f4... (88 %)
+Writing at 0x000d37ec... (91 %)
+Writing at 0x000dafbd... (94 %)
+Writing at 0x000e13f8... (97 %)
+Writing at 0x000e6af0... (100 %)
+Wrote 900128 bytes (572206 compressed) at 0x00010000 in 50.9 seconds (effective 141.5 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+v1 flash exit: 0
+
+--- Step 3 (retry): Verify v1 boots with MCUboot ---
+Reading serial for 20 seconds...
+Capturing from COM3 at 115200 baud for 20s...
+[09:38:17.587] ets Jul 29 2019 12:21:46
+[09:38:17.587] 
+[09:38:17.593] rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:38:17.593] configsip: 0, SPIWP:0xee
+[09:38:17.601] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[09:38:17.607] mode:DIO, clock div:2
+[09:38:17.607] load:0x3fffa5b0,len:5532
+[09:38:17.607] ho 0 tail 12 room 4
+[09:38:17.613] load:0x40093000,len:23908
+[09:38:17.613] load:0x4009b800,len:6656
+[09:38:17.617] entry 0x40093488
+[09:38:17.618] [esp32] [INF] [boot] chip revision: 3
+[09:38:17.628] [esp32] [INF] Enabling RNG early entropy source...
+[09:38:17.633] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[09:38:17.640] [esp32] [INF] Primary image: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[09:38:17.645] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[09:38:17.652] [esp32] [INF] Boot source: primary slot
+[09:38:17.652] [esp32] [INF] Swap type: none
+[09:38:18.627] [esp32] [INF] Disabling RNG early entropy source...
+[09:38:18.633] [esp32] [INF] br_image_off = 0x10000
+[09:38:18.640] [esp32] [INF] ih_hdr_size = 0x20
+[09:38:18.646] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[09:38:18.652] [esp32] [ERR] Load header magic verification failed. Aborting
+[09:38:25.372] ets Jul 29 2019 12:21:46
+[09:38:25.372] 
+[09:38:25.378] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:38:25.378] configsip: 0, SPIWP:0xee
+[09:38:25.388] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[09:38:25.389] mode:DIO, clock div:2
+[09:38:25.389] load:0x3fffa5b0,len:5532
+[09:38:25.395] ho 0 tail 12 room 4
+[09:38:25.395] load:0x40093000,len:23908
+[09:38:25.395] load:0x4009b800,len:6656
+[09:38:25.401] entry 0x40093488
+[09:38:25.406] [esp32] [INF] [boot] chip revision: 3
+[09:38:25.412] [esp32] [INF] Enabling RNG early entropy source...
+[09:38:25.412] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[09:38:25.421] [esp32] [INF] Primary image: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[09:38:25.427] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[09:38:25.433] [esp32] [INF] Boot source: primary slot
+[09:38:25.433] [esp32] [INF] Swap type: none
+[09:38:26.412] [esp32] [INF] Disabling RNG early entropy source...
+[09:38:26.412] [esp32] [INF] br_image_off = 0x10000
+[09:38:26.418] [esp32] [INF] ih_hdr_size = 0x20
+[09:38:26.422] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[09:38:26.429] [esp32] [ERR] Load header magic verification failed. Aborting
+[09:38:33.159] ets Jul 29 2019 12:21:46
+[09:38:33.160] 
+[09:38:33.161] rst:0x10 (RTCWDT_RTC_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[09:38:33.167] configsip: 0, SPIWP:0xee
+[09:38:33.167] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[09:38:33.173] mode:DIO, clock div:2
+[09:38:33.177] load:0x3fffa5b0,len:5532
+[09:38:33.177] ho 0 tail 12 room 4
+[09:38:33.177] load:0x40093000,len:23908
+[09:38:33.183] load:0x4009b800,len:6656
+[09:38:33.183] entry 0x40093488
+[09:38:33.192] [esp32] [INF] [boot] chip revision: 3
+[09:38:33.194] [esp32] [INF] Enabling RNG early entropy source...
+[09:38:33.199] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[09:38:33.206] [esp32] [INF] Primary image: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[09:38:33.212] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[09:38:33.215] [esp32] [INF] Boot source: primary slot
+[09:38:33.221] [esp32] [INF] Swap type: none
+[09:38:34.195] [esp32] [INF] Disabling RNG early entropy source...
+[09:38:34.201] [esp32] [INF] br_image_off = 0x10000
+[09:38:34.201] [esp32] [INF] ih_hdr_size = 0x20
+[09:38:34.210] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[09:38:34.216] [esp32] [ERR] Load header magic verification failed. Aborting

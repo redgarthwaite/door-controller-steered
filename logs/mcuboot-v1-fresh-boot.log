@@ -1,0 +1,27 @@
+﻿[10:27:33.217] ets Jul 29 2019 12:21:46
+[10:27:33.223] rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:27:33.250] [esp32] [INF] [boot] chip revision: 3
+[10:27:33.255] [esp32] [INF] Enabling RNG early entropy source...
+[10:27:33.261] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:27:33.267] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:27:33.273] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:27:33.279] [esp32] [INF] Boot source: primary slot
+[10:27:33.279] [esp32] [INF] Swap type: none
+[10:27:34.337] [esp32] [INF] Disabling RNG early entropy source...
+[10:27:34.339] [esp32] [INF] br_image_off = 0x10000
+[10:27:34.342] [esp32] [INF] ih_hdr_size = 0x20
+[10:27:34.349] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:27:34.355] [esp32] [INF] DRAM segment: start=0x16e04, size=0x444c, vaddr=0x3ffb0000
+[10:27:34.363] [esp32] [INF] IRAM segment: start=0x40, size=0x16dc4, vaddr=0x40080000
+[10:27:34.366] [esp32] [INF] start=0x40082e98
+[10:27:34.512] I (1322) mcuboot: =========================================
+[10:27:34.513] I (1322) mcuboot:   Door Controller v1.0.0
+[10:27:34.519] I (1322) mcuboot:   Bootloader: MCUboot v1.10.0
+[10:27:34.525] I (1327) mcuboot:   Slot: primary @ 0x10000
+[10:27:34.529] I (1332) mcuboot:   Trailer: no magic (fresh flash)
+[10:27:34.535] I (1338) mcuboot: =========================================
+[10:27:34.546] I (1344) mcuboot: No MCUboot trailer magic - fresh flash, nothing to confirm
+[10:27:34.556] I (1353) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0
+[10:27:34.561] I (1354) presence: LD2410c UART initialized (baud=256000, RX=GPIO16, TX=GPIO17)
+[10:27:34.567] I (1374) wifi:wifi driver task: 3ffc5df4, prio:23, stack:6656, core=0
+[10:27:34.771] I (1580) app_main: Wi-Fi started (connecting in background)

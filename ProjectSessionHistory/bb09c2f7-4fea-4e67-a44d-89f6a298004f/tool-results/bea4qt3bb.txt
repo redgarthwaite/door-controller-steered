@@ -1,0 +1,635 @@
+Capturing from COM3 at 115200 baud for 15s...
+[10:12:01.009] ets Jul 29 2019 12:21:46
+[10:12:01.009] 
+[10:12:01.014] rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:12:01.014] configsip: 0, SPIWP:0xee
+[10:12:01.022] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:12:01.022] mode:DIO, clock div:2
+[10:12:01.027] load:0x3fffa5b0,len:5532
+[10:12:01.027] ho 0 tail 12 room 4
+[10:12:01.031] load:0x40093000,len:23908
+[10:12:01.031] load:0x4009b800,len:6656
+[10:12:01.031] entry 0x40093488
+[10:12:01.041] [esp32] [INF] [boot] chip revision: 3
+[10:12:01.046] [esp32] [INF] Enabling RNG early entropy source...
+[10:12:01.051] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:12:01.057] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:01.063] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:01.068] [esp32] [INF] Boot source: primary slot
+[10:12:01.068] [esp32] [INF] Swap type: none
+[10:12:02.129] [esp32] [INF] Disabling RNG early entropy source...
+[10:12:02.134] [esp32] [INF] br_image_off = 0x10000
+[10:12:02.134] [esp32] [INF] ih_hdr_size = 0x20
+[10:12:02.138] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:12:02.149] [esp32] [INF] DRAM segment: start=0x16e6c, size=0x444c, vaddr=0x3ffb0000
+[10:12:02.154] [esp32] [INF] IRAM segment: start=0x40, size=0x16e2c, vaddr=0x40080000
+[10:12:02.159] [esp32] [INF] start=0x40082ec0
+[10:12:02.167] [0;32mI (1154) cpu_start: Pro cpu up.[0m
+[10:12:02.172] [0;32mI (1154) cpu_start: Starting app cpu, entry point is 0x4008147c[0m
+[10:12:02.174] [0;32mI (0) cpu_start: App cpu up.[0m
+[10:12:02.181] [0;32mI (1171) cpu_start: Pro cpu start user code[0m
+[10:12:02.188] [0;32mI (1171) cpu_start: cpu freq: 160000000[0m
+[10:12:02.192] [0;32mI (1171) cpu_start: Application information:[0m
+[10:12:02.197] [0;32mI (1175) cpu_start: Project name:     door_controller[0m
+[10:12:02.202] [0;32mI (1181) cpu_start: App version:      3723971-dirty[0m
+[10:12:02.207] [0;32mI (1187) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:12:02.214] [0;32mI (1193) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:12:02.219] [0;32mI (1199) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:12:02.231] [0;32mI (1204) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:12:02.235] [0;32mI (1212) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:12:02.241] [0;32mI (1218) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:12:02.247] [0;32mI (1224) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:12:02.252] [0;32mI (1230) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:12:02.258] [0;32mI (1237) heap_init: At 40096E2C len 000091D4 (36 KiB): IRAM[0m
+[10:12:02.264] [0;32mI (1244) spi_flash: detected chip: generic[0m
+[10:12:02.269] [0;32mI (1248) spi_flash: flash io: dio[0m
+[10:12:02.275] [0;32mI (1253) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:12:02.280] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:12:02.290] assertion "it != NULL" failed: file "C:/Users/michael/esp/esp-idf/components/app_update/esp_ota_ops.c", line 563, function: esp_ota_get_running_partition
+[10:12:02.290] 
+[10:12:02.297] abort() was called at PC 0x401545eb on core 0
+[10:12:02.297] 
+[10:12:02.314] Backtrace:0x4008950b:0x3ffbada0 0x40089cdd:0x3ffbadc0 0x40090d06:0x3ffbade0 0x401545eb:0x3ffbae50 0x400e0437:0x3ffbae80 0x400dae6c:0x3ffbaea0 0x400d9e01:0x3ffbaee0 0x4016f171:0x3ffbaf10 0x4008d22d:0x3ffbaf30
+[10:12:02.314] 
+[10:12:02.314] 
+[10:12:02.319] ELF file SHA256: 0000000000000000
+[10:12:02.319] 
+[10:12:02.319] Rebooting...
+[10:12:02.325] ets Jul 29 2019 12:21:46
+[10:12:02.325] 
+[10:12:02.325] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:12:02.331] configsip: 0, SPIWP:0xee
+[10:12:02.335] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:12:02.335] mode:DIO, clock div:2
+[10:12:02.340] load:0x3fffa5b0,len:5532
+[10:12:02.340] ho 0 tail 12 room 4
+[10:12:02.340] load:0x40093000,len:23908
+[10:12:02.346] load:0x4009b800,len:6656
+[10:12:02.350] entry 0x40093488
+[10:12:02.357] [esp32] [INF] [boot] chip revision: 3
+[10:12:02.361] [esp32] [INF] Enabling RNG early entropy source...
+[10:12:02.367] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:12:02.372] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:02.378] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:02.385] [esp32] [INF] Boot source: primary slot
+[10:12:02.385] [esp32] [INF] Swap type: none
+[10:12:03.441] [esp32] [INF] Disabling RNG early entropy source...
+[10:12:03.447] [esp32] [INF] br_image_off = 0x10000
+[10:12:03.447] [esp32] [INF] ih_hdr_size = 0x20
+[10:12:03.458] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:12:03.463] [esp32] [INF] DRAM segment: start=0x16e6c, size=0x444c, vaddr=0x3ffb0000
+[10:12:03.468] [esp32] [INF] IRAM segment: start=0x40, size=0x16e2c, vaddr=0x40080000
+[10:12:03.473] [esp32] [INF] start=0x40082ec0
+[10:12:03.478] [0;32mI (1154) cpu_start: Pro cpu up.[0m
+[10:12:03.485] [0;32mI (1154) cpu_start: Starting app cpu, entry point is 0x4008147c[0m
+[10:12:03.490] [0;32mI (1139) cpu_start: App cpu up.[0m
+[10:12:03.496] [0;32mI (1171) cpu_start: Pro cpu start user code[0m
+[10:12:03.501] [0;32mI (1171) cpu_start: cpu freq: 160000000[0m
+[10:12:03.507] [0;32mI (1171) cpu_start: Application information:[0m
+[10:12:03.513] [0;32mI (1175) cpu_start: Project name:     door_controller[0m
+[10:12:03.518] [0;32mI (1181) cpu_start: App version:      3723971-dirty[0m
+[10:12:03.523] [0;32mI (1187) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:12:03.528] [0;32mI (1193) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:12:03.535] [0;32mI (1199) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:12:03.546] [0;32mI (1205) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:12:03.551] [0;32mI (1212) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:12:03.556] [0;32mI (1218) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:12:03.562] [0;32mI (1224) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:12:03.567] [0;32mI (1231) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:12:03.572] [0;32mI (1237) heap_init: At 40096E2C len 000091D4 (36 KiB): IRAM[0m
+[10:12:03.577] [0;32mI (1244) spi_flash: detected chip: generic[0m
+[10:12:03.582] [0;32mI (1248) spi_flash: flash io: dio[0m
+[10:12:03.589] [0;32mI (1254) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:12:03.594] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:12:03.606] assertion "it != NULL" failed: file "C:/Users/michael/esp/esp-idf/components/app_update/esp_ota_ops.c", line 563, function: esp_ota_get_running_partition
+[10:12:03.606] 
+[10:12:03.612] abort() was called at PC 0x401545eb on core 0
+[10:12:03.612] 
+[10:12:03.629] Backtrace:0x4008950b:0x3ffbada0 0x40089cdd:0x3ffbadc0 0x40090d06:0x3ffbade0 0x401545eb:0x3ffbae50 0x400e0437:0x3ffbae80 0x400dae6c:0x3ffbaea0 0x400d9e01:0x3ffbaee0 0x4016f171:0x3ffbaf10 0x4008d22d:0x3ffbaf30
+[10:12:03.629] 
+[10:12:03.629] 
+[10:12:03.635] ELF file SHA256: 0000000000000000
+[10:12:03.635] 
+[10:12:03.636] Rebooting...
+[10:12:03.641] ets Jul 29 2019 12:21:46
+[10:12:03.641] 
+[10:12:03.641] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:12:03.646] configsip: 0, SPIWP:0xee
+[10:12:03.653] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:12:03.654] mode:DIO, clock div:2
+[10:12:03.655] load:0x3fffa5b0,len:5532
+[10:12:03.655] ho 0 tail 12 room 4
+[10:12:03.660] load:0x40093000,len:23908
+[10:12:03.662] load:0x4009b800,len:6656
+[10:12:03.665] entry 0x40093488
+[10:12:03.672] [esp32] [INF] [boot] chip revision: 3
+[10:12:03.676] [esp32] [INF] Enabling RNG early entropy source...
+[10:12:03.682] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:12:03.688] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:03.693] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:03.698] [esp32] [INF] Boot source: primary slot
+[10:12:03.698] [esp32] [INF] Swap type: none
+[10:12:04.759] [esp32] [INF] Disabling RNG early entropy source...
+[10:12:04.764] [esp32] [INF] br_image_off = 0x10000
+[10:12:04.764] [esp32] [INF] ih_hdr_size = 0x20
+[10:12:04.774] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:12:04.779] [esp32] [INF] DRAM segment: start=0x16e6c, size=0x444c, vaddr=0x3ffb0000
+[10:12:04.784] [esp32] [INF] IRAM segment: start=0x40, size=0x16e2c, vaddr=0x40080000
+[10:12:04.787] [esp32] [INF] start=0x40082ec0
+[10:12:04.795] [0;32mI (1154) cpu_start: Pro cpu up.[0m
+[10:12:04.799] [0;32mI (1154) cpu_start: Starting app cpu, entry point is 0x4008147c[0m
+[10:12:04.807] [0;32mI (1139) cpu_start: App cpu up.[0m
+[10:12:04.811] [0;32mI (1171) cpu_start: Pro cpu start user code[0m
+[10:12:04.817] [0;32mI (1171) cpu_start: cpu freq: 160000000[0m
+[10:12:04.820] [0;32mI (1171) cpu_start: Application information:[0m
+[10:12:04.825] [0;32mI (1175) cpu_start: Project name:     door_controller[0m
+[10:12:04.833] [0;32mI (1181) cpu_start: App version:      3723971-dirty[0m
+[10:12:04.838] [0;32mI (1187) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:12:04.845] [0;32mI (1193) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:12:04.850] [0;32mI (1199) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:12:04.861] [0;32mI (1205) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:12:04.867] [0;32mI (1212) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:12:04.872] [0;32mI (1218) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:12:04.878] [0;32mI (1224) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:12:04.884] [0;32mI (1231) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:12:04.889] [0;32mI (1237) heap_init: At 40096E2C len 000091D4 (36 KiB): IRAM[0m
+[10:12:04.895] [0;32mI (1244) spi_flash: detected chip: generic[0m
+[10:12:04.900] [0;32mI (1248) spi_flash: flash io: dio[0m
+[10:12:04.905] [0;32mI (1254) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:12:04.911] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:12:04.921] assertion "it != NULL" failed: file "C:/Users/michael/esp/esp-idf/components/app_update/esp_ota_ops.c", line 563, function: esp_ota_get_running_partition
+[10:12:04.921] 
+[10:12:04.928] abort() was called at PC 0x401545eb on core 0
+[10:12:04.928] 
+[10:12:04.943] Backtrace:0x4008950b:0x3ffbada0 0x40089cdd:0x3ffbadc0 0x40090d06:0x3ffbade0 0x401545eb:0x3ffbae50 0x400e0437:0x3ffbae80 0x400dae6c:0x3ffbaea0 0x400d9e01:0x3ffbaee0 0x4016f171:0x3ffbaf10 0x4008d22d:0x3ffbaf30
+[10:12:04.943] 
+[10:12:04.943] 
+[10:12:04.951] ELF file SHA256: 0000000000000000
+[10:12:04.951] 
+[10:12:04.951] Rebooting...
+[10:12:04.954] ets Jul 29 2019 12:21:46
+[10:12:04.954] 
+[10:12:04.954] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:12:04.959] configsip: 0, SPIWP:0xee
+[10:12:04.967] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:12:04.967] mode:DIO, clock div:2
+[10:12:04.970] load:0x3fffa5b0,len:5532
+[10:12:04.970] ho 0 tail 12 room 4
+[10:12:04.975] load:0x40093000,len:23908
+[10:12:04.975] load:0x4009b800,len:6656
+[10:12:04.980] entry 0x40093488
+[10:12:04.988] [esp32] [INF] [boot] chip revision: 3
+[10:12:04.991] [esp32] [INF] Enabling RNG early entropy source...
+[10:12:04.998] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:12:05.004] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:05.010] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:05.016] [esp32] [INF] Boot source: primary slot
+[10:12:05.016] [esp32] [INF] Swap type: none
+[10:12:06.077] [esp32] [INF] Disabling RNG early entropy source...
+[10:12:06.077] [esp32] [INF] br_image_off = 0x10000
+[10:12:06.082] [esp32] [INF] ih_hdr_size = 0x20
+[10:12:06.087] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:12:06.095] [esp32] [INF] DRAM segment: start=0x16e6c, size=0x444c, vaddr=0x3ffb0000
+[10:12:06.100] [esp32] [INF] IRAM segment: start=0x40, size=0x16e2c, vaddr=0x40080000
+[10:12:06.105] [esp32] [INF] start=0x40082ec0
+[10:12:06.110] [0;32mI (1154) cpu_start: Pro cpu up.[0m
+[10:12:06.115] [0;32mI (1154) cpu_start: Starting app cpu, entry point is 0x4008147c[0m
+[10:12:06.125] [0;32mI (1139) cpu_start: App cpu up.[0m
+[10:12:06.125] [0;32mI (1171) cpu_start: Pro cpu start user code[0m
+[10:12:06.130] [0;32mI (1171) cpu_start: cpu freq: 160000000[0m
+[10:12:06.137] [0;32mI (1171) cpu_start: Application information:[0m
+[10:12:06.143] [0;32mI (1175) cpu_start: Project name:     door_controller[0m
+[10:12:06.149] [0;32mI (1181) cpu_start: App version:      3723971-dirty[0m
+[10:12:06.154] [0;32mI (1187) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:12:06.159] [0;32mI (1193) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:12:06.165] [0;32mI (1199) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:12:06.177] [0;32mI (1205) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:12:06.182] [0;32mI (1212) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:12:06.188] [0;32mI (1218) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:12:06.194] [0;32mI (1224) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:12:06.200] [0;32mI (1231) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:12:06.208] [0;32mI (1237) heap_init: At 40096E2C len 000091D4 (36 KiB): IRAM[0m
+[10:12:06.211] [0;32mI (1244) spi_flash: detected chip: generic[0m
+[10:12:06.215] [0;32mI (1248) spi_flash: flash io: dio[0m
+[10:12:06.221] [0;32mI (1254) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:12:06.226] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:12:06.237] assertion "it != NULL" failed: file "C:/Users/michael/esp/esp-idf/components/app_update/esp_ota_ops.c", line 563, function: esp_ota_get_running_partition
+[10:12:06.237] 
+[10:12:06.243] abort() was called at PC 0x401545eb on core 0
+[10:12:06.243] 
+[10:12:06.260] Backtrace:0x4008950b:0x3ffbada0 0x40089cdd:0x3ffbadc0 0x40090d06:0x3ffbade0 0x401545eb:0x3ffbae50 0x400e0437:0x3ffbae80 0x400dae6c:0x3ffbaea0 0x400d9e01:0x3ffbaee0 0x4016f171:0x3ffbaf10 0x4008d22d:0x3ffbaf30
+[10:12:06.260] 
+[10:12:06.260] 
+[10:12:06.266] ELF file SHA256: 0000000000000000
+[10:12:06.266] 
+[10:12:06.266] Rebooting...
+[10:12:06.271] ets Jul 29 2019 12:21:46
+[10:12:06.271] 
+[10:12:06.271] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:12:06.277] configsip: 0, SPIWP:0xee
+[10:12:06.282] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:12:06.282] mode:DIO, clock div:2
+[10:12:06.288] load:0x3fffa5b0,len:5532
+[10:12:06.288] ho 0 tail 12 room 4
+[10:12:06.288] load:0x40093000,len:23908
+[10:12:06.292] load:0x4009b800,len:6656
+[10:12:06.292] entry 0x40093488
+[10:12:06.303] [esp32] [INF] [boot] chip revision: 3
+[10:12:06.308] [esp32] [INF] Enabling RNG early entropy source...
+[10:12:06.313] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:12:06.315] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:06.324] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:06.329] [esp32] [INF] Boot source: primary slot
+[10:12:06.329] [esp32] [INF] Swap type: none
+[10:12:07.393] [esp32] [INF] Disabling RNG early entropy source...
+[10:12:07.393] [esp32] [INF] br_image_off = 0x10000
+[10:12:07.398] [esp32] [INF] ih_hdr_size = 0x20
+[10:12:07.403] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:12:07.408] [esp32] [INF] DRAM segment: start=0x16e6c, size=0x444c, vaddr=0x3ffb0000
+[10:12:07.413] [esp32] [INF] IRAM segment: start=0x40, size=0x16e2c, vaddr=0x40080000
+[10:12:07.420] [esp32] [INF] start=0x40082ec0
+[10:12:07.425] [0;32mI (1154) cpu_start: Pro cpu up.[0m
+[10:12:07.431] [0;32mI (1154) cpu_start: Starting app cpu, entry point is 0x4008147c[0m
+[10:12:07.436] [0;32mI (1139) cpu_start: App cpu up.[0m
+[10:12:07.442] [0;32mI (1171) cpu_start: Pro cpu start user code[0m
+[10:12:07.448] [0;32mI (1171) cpu_start: cpu freq: 160000000[0m
+[10:12:07.453] [0;32mI (1171) cpu_start: Application information:[0m
+[10:12:07.459] [0;32mI (1175) cpu_start: Project name:     door_controller[0m
+[10:12:07.464] [0;32mI (1181) cpu_start: App version:      3723971-dirty[0m
+[10:12:07.470] [0;32mI (1187) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:12:07.475] [0;32mI (1193) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:12:07.482] [0;32mI (1199) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:12:07.490] [0;32mI (1205) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:12:07.495] [0;32mI (1212) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:12:07.500] [0;32mI (1218) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:12:07.510] [0;32mI (1224) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:12:07.515] [0;32mI (1231) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:12:07.520] [0;32mI (1237) heap_init: At 40096E2C len 000091D4 (36 KiB): IRAM[0m
+[10:12:07.525] [0;32mI (1244) spi_flash: detected chip: generic[0m
+[10:12:07.530] [0;32mI (1248) spi_flash: flash io: dio[0m
+[10:12:07.535] [0;32mI (1254) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:12:07.540] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:12:07.553] assertion "it != NULL" failed: file "C:/Users/michael/esp/esp-idf/components/app_update/esp_ota_ops.c", line 563, function: esp_ota_get_running_partition
+[10:12:07.553] 
+[10:12:07.559] abort() was called at PC 0x401545eb on core 0
+[10:12:07.559] 
+[10:12:07.575] Backtrace:0x4008950b:0x3ffbada0 0x40089cdd:0x3ffbadc0 0x40090d06:0x3ffbade0 0x401545eb:0x3ffbae50 0x400e0437:0x3ffbae80 0x400dae6c:0x3ffbaea0 0x400d9e01:0x3ffbaee0 0x4016f171:0x3ffbaf10 0x4008d22d:0x3ffbaf30
+[10:12:07.575] 
+[10:12:07.575] 
+[10:12:07.581] ELF file SHA256: 0000000000000000
+[10:12:07.581] 
+[10:12:07.581] Rebooting...
+[10:12:07.585] ets Jul 29 2019 12:21:46
+[10:12:07.585] 
+[10:12:07.585] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:12:07.590] configsip: 0, SPIWP:0xee
+[10:12:07.595] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:12:07.595] mode:DIO, clock div:2
+[10:12:07.604] load:0x3fffa5b0,len:5532
+[10:12:07.604] ho 0 tail 12 room 4
+[10:12:07.606] load:0x40093000,len:23908
+[10:12:07.608] load:0x4009b800,len:6656
+[10:12:07.608] entry 0x40093488
+[10:12:07.617] [esp32] [INF] [boot] chip revision: 3
+[10:12:07.623] [esp32] [INF] Enabling RNG early entropy source...
+[10:12:07.628] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:12:07.634] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:07.642] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:07.647] [esp32] [INF] Boot source: primary slot
+[10:12:07.647] [esp32] [INF] Swap type: none
+[10:12:08.706] [esp32] [INF] Disabling RNG early entropy source...
+[10:12:08.711] [esp32] [INF] br_image_off = 0x10000
+[10:12:08.711] [esp32] [INF] ih_hdr_size = 0x20
+[10:12:08.716] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:12:08.725] [esp32] [INF] DRAM segment: start=0x16e6c, size=0x444c, vaddr=0x3ffb0000
+[10:12:08.730] [esp32] [INF] IRAM segment: start=0x40, size=0x16e2c, vaddr=0x40080000
+[10:12:08.735] [esp32] [INF] start=0x40082ec0
+[10:12:08.740] [0;32mI (1154) cpu_start: Pro cpu up.[0m
+[10:12:08.750] [0;32mI (1154) cpu_start: Starting app cpu, entry point is 0x4008147c[0m
+[10:12:08.750] [0;32mI (1139) cpu_start: App cpu up.[0m
+[10:12:08.764] [0;32mI (1171) cpu_start: Pro cpu start user code[0m
+[10:12:08.770] [0;32mI (1171) cpu_start: cpu freq: 160000000[0m
+[10:12:08.772] [0;32mI (1171) cpu_start: Application information:[0m
+[10:12:08.777] [0;32mI (1175) cpu_start: Project name:     door_controller[0m
+[10:12:08.780] [0;32mI (1181) cpu_start: App version:      3723971-dirty[0m
+[10:12:08.785] [0;32mI (1187) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:12:08.790] [0;32mI (1193) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:12:08.796] [0;32mI (1199) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:12:08.806] [0;32mI (1205) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:12:08.812] [0;32mI (1212) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:12:08.819] [0;32mI (1218) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:12:08.823] [0;32mI (1224) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:12:08.830] [0;32mI (1231) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:12:08.835] [0;32mI (1237) heap_init: At 40096E2C len 000091D4 (36 KiB): IRAM[0m
+[10:12:08.840] [0;32mI (1244) spi_flash: detected chip: generic[0m
+[10:12:08.846] [0;32mI (1248) spi_flash: flash io: dio[0m
+[10:12:08.852] [0;32mI (1254) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:12:08.857] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:12:08.869] assertion "it != NULL" failed: file "C:/Users/michael/esp/esp-idf/components/app_update/esp_ota_ops.c", line 563, function: esp_ota_get_running_partition
+[10:12:08.869] 
+[10:12:08.875] abort() was called at PC 0x401545eb on core 0
+[10:12:08.875] 
+[10:12:08.892] Backtrace:0x4008950b:0x3ffbada0 0x40089cdd:0x3ffbadc0 0x40090d06:0x3ffbade0 0x401545eb:0x3ffbae50 0x400e0437:0x3ffbae80 0x400dae6c:0x3ffbaea0 0x400d9e01:0x3ffbaee0 0x4016f171:0x3ffbaf10 0x4008d22d:0x3ffbaf30
+[10:12:08.892] 
+[10:12:08.893] 
+[10:12:08.897] ELF file SHA256: 0000000000000000
+[10:12:08.897] 
+[10:12:08.897] Rebooting...
+[10:12:08.903] ets Jul 29 2019 12:21:46
+[10:12:08.903] 
+[10:12:08.903] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:12:08.909] configsip: 0, SPIWP:0xee
+[10:12:08.914] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:12:08.914] mode:DIO, clock div:2
+[10:12:08.920] load:0x3fffa5b0,len:5532
+[10:12:08.920] ho 0 tail 12 room 4
+[10:12:08.920] load:0x40093000,len:23908
+[10:12:08.920] load:0x4009b800,len:6656
+[10:12:08.925] entry 0x40093488
+[10:12:08.930] [esp32] [INF] [boot] chip revision: 3
+[10:12:08.935] [esp32] [INF] Enabling RNG early entropy source...
+[10:12:08.940] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:12:08.950] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:08.955] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:08.960] [esp32] [INF] Boot source: primary slot
+[10:12:08.960] [esp32] [INF] Swap type: none
+[10:12:10.020] [esp32] [INF] Disabling RNG early entropy source...
+[10:12:10.025] [esp32] [INF] br_image_off = 0x10000
+[10:12:10.026] [esp32] [INF] ih_hdr_size = 0x20
+[10:12:10.031] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:12:10.041] [esp32] [INF] DRAM segment: start=0x16e6c, size=0x444c, vaddr=0x3ffb0000
+[10:12:10.044] [esp32] [INF] IRAM segment: start=0x40, size=0x16e2c, vaddr=0x40080000
+[10:12:10.051] [esp32] [INF] start=0x40082ec0
+[10:12:10.057] [0;32mI (1154) cpu_start: Pro cpu up.[0m
+[10:12:10.063] [0;32mI (1154) cpu_start: Starting app cpu, entry point is 0x4008147c[0m
+[10:12:10.067] [0;32mI (1139) cpu_start: App cpu up.[0m
+[10:12:10.074] [0;32mI (1171) cpu_start: Pro cpu start user code[0m
+[10:12:10.080] [0;32mI (1171) cpu_start: cpu freq: 160000000[0m
+[10:12:10.084] [0;32mI (1171) cpu_start: Application information:[0m
+[10:12:10.091] [0;32mI (1175) cpu_start: Project name:     door_controller[0m
+[10:12:10.095] [0;32mI (1181) cpu_start: App version:      3723971-dirty[0m
+[10:12:10.102] [0;32mI (1187) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:12:10.108] [0;32mI (1193) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:12:10.113] [0;32mI (1199) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:12:10.123] [0;32mI (1205) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:12:10.128] [0;32mI (1212) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:12:10.134] [0;32mI (1218) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:12:10.141] [0;32mI (1224) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:12:10.146] [0;32mI (1231) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:12:10.152] [0;32mI (1237) heap_init: At 40096E2C len 000091D4 (36 KiB): IRAM[0m
+[10:12:10.157] [0;32mI (1244) spi_flash: detected chip: generic[0m
+[10:12:10.162] [0;32mI (1248) spi_flash: flash io: dio[0m
+[10:12:10.167] [0;32mI (1254) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:12:10.173] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:12:10.185] assertion "it != NULL" failed: file "C:/Users/michael/esp/esp-idf/components/app_update/esp_ota_ops.c", line 563, function: esp_ota_get_running_partition
+[10:12:10.185] 
+[10:12:10.191] abort() was called at PC 0x401545eb on core 0
+[10:12:10.191] 
+[10:12:10.208] Backtrace:0x4008950b:0x3ffbada0 0x40089cdd:0x3ffbadc0 0x40090d06:0x3ffbade0 0x401545eb:0x3ffbae50 0x400e0437:0x3ffbae80 0x400dae6c:0x3ffbaea0 0x400d9e01:0x3ffbaee0 0x4016f171:0x3ffbaf10 0x4008d22d:0x3ffbaf30
+[10:12:10.208] 
+[10:12:10.208] 
+[10:12:10.212] ELF file SHA256: 0000000000000000
+[10:12:10.213] 
+[10:12:10.213] Rebooting...
+[10:12:10.218] ets Jul 29 2019 12:21:46
+[10:12:10.218] 
+[10:12:10.219] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:12:10.225] configsip: 0, SPIWP:0xee
+[10:12:10.229] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:12:10.230] mode:DIO, clock div:2
+[10:12:10.235] load:0x3fffa5b0,len:5532
+[10:12:10.236] ho 0 tail 12 room 4
+[10:12:10.237] load:0x40093000,len:23908
+[10:12:10.239] load:0x4009b800,len:6656
+[10:12:10.242] entry 0x40093488
+[10:12:10.249] [esp32] [INF] [boot] chip revision: 3
+[10:12:10.254] [esp32] [INF] Enabling RNG early entropy source...
+[10:12:10.259] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:12:10.266] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:10.271] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:10.277] [esp32] [INF] Boot source: primary slot
+[10:12:10.278] [esp32] [INF] Swap type: none
+[10:12:11.338] [esp32] [INF] Disabling RNG early entropy source...
+[10:12:11.342] [esp32] [INF] br_image_off = 0x10000
+[10:12:11.344] [esp32] [INF] ih_hdr_size = 0x20
+[10:12:11.349] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:12:11.356] [esp32] [INF] DRAM segment: start=0x16e6c, size=0x444c, vaddr=0x3ffb0000
+[10:12:11.361] [esp32] [INF] IRAM segment: start=0x40, size=0x16e2c, vaddr=0x40080000
+[10:12:11.367] [esp32] [INF] start=0x40082ec0
+[10:12:11.374] [0;32mI (1154) cpu_start: Pro cpu up.[0m
+[10:12:11.379] [0;32mI (1154) cpu_start: Starting app cpu, entry point is 0x4008147c[0m
+[10:12:11.383] [0;32mI (1139) cpu_start: App cpu up.[0m
+[10:12:11.391] [0;32mI (1171) cpu_start: Pro cpu start user code[0m
+[10:12:11.396] [0;32mI (1171) cpu_start: cpu freq: 160000000[0m
+[10:12:11.400] [0;32mI (1171) cpu_start: Application information:[0m
+[10:12:11.406] [0;32mI (1175) cpu_start: Project name:     door_controller[0m
+[10:12:11.412] [0;32mI (1181) cpu_start: App version:      3723971-dirty[0m
+[10:12:11.418] [0;32mI (1187) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:12:11.424] [0;32mI (1193) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:12:11.429] [0;32mI (1199) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:12:11.438] [0;32mI (1205) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:12:11.443] [0;32mI (1212) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:12:11.450] [0;32mI (1218) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:12:11.456] [0;32mI (1224) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:12:11.462] [0;32mI (1231) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:12:11.468] [0;32mI (1237) heap_init: At 40096E2C len 000091D4 (36 KiB): IRAM[0m
+[10:12:11.473] [0;32mI (1244) spi_flash: detected chip: generic[0m
+[10:12:11.478] [0;32mI (1248) spi_flash: flash io: dio[0m
+[10:12:11.484] [0;32mI (1254) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:12:11.489] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:12:11.501] assertion "it != NULL" failed: file "C:/Users/michael/esp/esp-idf/components/app_update/esp_ota_ops.c", line 563, function: esp_ota_get_running_partition
+[10:12:11.501] 
+[10:12:11.506] abort() was called at PC 0x401545eb on core 0
+[10:12:11.506] 
+[10:12:11.524] Backtrace:0x4008950b:0x3ffbada0 0x40089cdd:0x3ffbadc0 0x40090d06:0x3ffbade0 0x401545eb:0x3ffbae50 0x400e0437:0x3ffbae80 0x400dae6c:0x3ffbaea0 0x400d9e01:0x3ffbaee0 0x4016f171:0x3ffbaf10 0x4008d22d:0x3ffbaf30
+[10:12:11.524] 
+[10:12:11.525] 
+[10:12:11.528] ELF file SHA256: 0000000000000000
+[10:12:11.529] 
+[10:12:11.529] Rebooting...
+[10:12:11.533] ets Jul 29 2019 12:21:46
+[10:12:11.533] 
+[10:12:11.535] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:12:11.540] configsip: 0, SPIWP:0xee
+[10:12:11.546] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:12:11.547] mode:DIO, clock div:2
+[10:12:11.550] load:0x3fffa5b0,len:5532
+[10:12:11.551] ho 0 tail 12 room 4
+[10:12:11.553] load:0x40093000,len:23908
+[10:12:11.555] load:0x4009b800,len:6656
+[10:12:11.559] entry 0x40093488
+[10:12:11.565] [esp32] [INF] [boot] chip revision: 3
+[10:12:11.570] [esp32] [INF] Enabling RNG early entropy source...
+[10:12:11.575] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:12:11.581] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:11.587] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:11.594] [esp32] [INF] Boot source: primary slot
+[10:12:11.596] [esp32] [INF] Swap type: none
+[10:12:12.650] [esp32] [INF] Disabling RNG early entropy source...
+[10:12:12.655] [esp32] [INF] br_image_off = 0x10000
+[10:12:12.656] [esp32] [INF] ih_hdr_size = 0x20
+[10:12:12.661] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:12:12.672] [esp32] [INF] DRAM segment: start=0x16e6c, size=0x444c, vaddr=0x3ffb0000
+[10:12:12.675] [esp32] [INF] IRAM segment: start=0x40, size=0x16e2c, vaddr=0x40080000
+[10:12:12.681] [esp32] [INF] start=0x40082ec0
+[10:12:12.688] [0;32mI (1154) cpu_start: Pro cpu up.[0m
+[10:12:12.693] [0;32mI (1154) cpu_start: Starting app cpu, entry point is 0x4008147c[0m
+[10:12:12.698] [0;32mI (1139) cpu_start: App cpu up.[0m
+[10:12:12.704] [0;32mI (1171) cpu_start: Pro cpu start user code[0m
+[10:12:12.710] [0;32mI (1171) cpu_start: cpu freq: 160000000[0m
+[10:12:12.715] [0;32mI (1171) cpu_start: Application information:[0m
+[10:12:12.720] [0;32mI (1175) cpu_start: Project name:     door_controller[0m
+[10:12:12.727] [0;32mI (1181) cpu_start: App version:      3723971-dirty[0m
+[10:12:12.733] [0;32mI (1187) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:12:12.738] [0;32mI (1193) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:12:12.744] [0;32mI (1199) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:12:12.754] [0;32mI (1205) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:12:12.759] [0;32mI (1212) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:12:12.765] [0;32mI (1218) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:12:12.772] [0;32mI (1224) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:12:12.777] [0;32mI (1231) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:12:12.782] [0;32mI (1237) heap_init: At 40096E2C len 000091D4 (36 KiB): IRAM[0m
+[10:12:12.788] [0;32mI (1244) spi_flash: detected chip: generic[0m
+[10:12:12.793] [0;32mI (1248) spi_flash: flash io: dio[0m
+[10:12:12.798] [0;32mI (1254) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:12:12.804] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:12:12.816] assertion "it != NULL" failed: file "C:/Users/michael/esp/esp-idf/components/app_update/esp_ota_ops.c", line 563, function: esp_ota_get_running_partition
+[10:12:12.816] 
+[10:12:12.821] abort() was called at PC 0x401545eb on core 0
+[10:12:12.821] 
+[10:12:12.838] Backtrace:0x4008950b:0x3ffbada0 0x40089cdd:0x3ffbadc0 0x40090d06:0x3ffbade0 0x401545eb:0x3ffbae50 0x400e0437:0x3ffbae80 0x400dae6c:0x3ffbaea0 0x400d9e01:0x3ffbaee0 0x4016f171:0x3ffbaf10 0x4008d22d:0x3ffbaf30
+[10:12:12.838] 
+[10:12:12.838] 
+[10:12:12.843] ELF file SHA256: 0000000000000000
+[10:12:12.843] 
+[10:12:12.844] Rebooting...
+[10:12:12.849] ets Jul 29 2019 12:21:46
+[10:12:12.849] 
+[10:12:12.851] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:12:12.854] configsip: 0, SPIWP:0xee
+[10:12:12.860] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:12:12.861] mode:DIO, clock div:2
+[10:12:12.866] load:0x3fffa5b0,len:5532
+[10:12:12.867] ho 0 tail 12 room 4
+[10:12:12.868] load:0x40093000,len:23908
+[10:12:12.870] load:0x4009b800,len:6656
+[10:12:12.873] entry 0x40093488
+[10:12:12.880] [esp32] [INF] [boot] chip revision: 3
+[10:12:12.885] [esp32] [INF] Enabling RNG early entropy source...
+[10:12:12.890] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:12:12.896] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:12.902] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:12.909] [esp32] [INF] Boot source: primary slot
+[10:12:12.910] [esp32] [INF] Swap type: none
+[10:12:13.969] [esp32] [INF] Disabling RNG early entropy source...
+[10:12:13.973] [esp32] [INF] br_image_off = 0x10000
+[10:12:13.976] [esp32] [INF] ih_hdr_size = 0x20
+[10:12:13.981] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:12:13.987] [esp32] [INF] DRAM segment: start=0x16e6c, size=0x444c, vaddr=0x3ffb0000
+[10:12:13.990] [esp32] [INF] IRAM segment: start=0x40, size=0x16e2c, vaddr=0x40080000
+[10:12:13.997] [esp32] [INF] start=0x40082ec0
+[10:12:14.004] [0;32mI (1154) cpu_start: Pro cpu up.[0m
+[10:12:14.010] [0;32mI (1154) cpu_start: Starting app cpu, entry point is 0x4008147c[0m
+[10:12:14.014] [0;32mI (1139) cpu_start: App cpu up.[0m
+[10:12:14.020] [0;32mI (1171) cpu_start: Pro cpu start user code[0m
+[10:12:14.026] [0;32mI (1171) cpu_start: cpu freq: 160000000[0m
+[10:12:14.031] [0;32mI (1171) cpu_start: Application information:[0m
+[10:12:14.037] [0;32mI (1175) cpu_start: Project name:     door_controller[0m
+[10:12:14.042] [0;32mI (1181) cpu_start: App version:      3723971-dirty[0m
+[10:12:14.048] [0;32mI (1187) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:12:14.055] [0;32mI (1193) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:12:14.059] [0;32mI (1199) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:12:14.069] [0;32mI (1205) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:12:14.075] [0;32mI (1212) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:12:14.081] [0;32mI (1218) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:12:14.087] [0;32mI (1224) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:12:14.093] [0;32mI (1231) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:12:14.098] [0;32mI (1237) heap_init: At 40096E2C len 000091D4 (36 KiB): IRAM[0m
+[10:12:14.103] [0;32mI (1244) spi_flash: detected chip: generic[0m
+[10:12:14.109] [0;32mI (1248) spi_flash: flash io: dio[0m
+[10:12:14.113] [0;32mI (1254) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:12:14.119] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:12:14.131] assertion "it != NULL" failed: file "C:/Users/michael/esp/esp-idf/components/app_update/esp_ota_ops.c", line 563, function: esp_ota_get_running_partition
+[10:12:14.131] 
+[10:12:14.137] abort() was called at PC 0x401545eb on core 0
+[10:12:14.137] 
+[10:12:14.154] Backtrace:0x4008950b:0x3ffbada0 0x40089cdd:0x3ffbadc0 0x40090d06:0x3ffbade0 0x401545eb:0x3ffbae50 0x400e0437:0x3ffbae80 0x400dae6c:0x3ffbaea0 0x400d9e01:0x3ffbaee0 0x4016f171:0x3ffbaf10 0x4008d22d:0x3ffbaf30
+[10:12:14.154] 
+[10:12:14.155] 
+[10:12:14.159] ELF file SHA256: 0000000000000000
+[10:12:14.160] 
+[10:12:14.160] Rebooting...
+[10:12:14.164] ets Jul 29 2019 12:21:46
+[10:12:14.164] 
+[10:12:14.166] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:12:14.170] configsip: 0, SPIWP:0xee
+[10:12:14.176] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:12:14.177] mode:DIO, clock div:2
+[10:12:14.180] load:0x3fffa5b0,len:5532
+[10:12:14.181] ho 0 tail 12 room 4
+[10:12:14.182] load:0x40093000,len:23908
+[10:12:14.185] load:0x4009b800,len:6656
+[10:12:14.189] entry 0x40093488
+[10:12:14.195] [esp32] [INF] [boot] chip revision: 3
+[10:12:14.201] [esp32] [INF] Enabling RNG early entropy source...
+[10:12:14.205] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:12:14.212] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:14.218] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:14.225] [esp32] [INF] Boot source: primary slot
+[10:12:14.226] [esp32] [INF] Swap type: none
+[10:12:15.286] [esp32] [INF] Disabling RNG early entropy source...
+[10:12:15.289] [esp32] [INF] br_image_off = 0x10000
+[10:12:15.292] [esp32] [INF] ih_hdr_size = 0x20
+[10:12:15.300] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:12:15.311] [esp32] [INF] DRAM segment: start=0x16e6c, size=0x444c, vaddr=0x3ffb0000
+[10:12:15.317] [esp32] [INF] IRAM segment: start=0x40, size=0x16e2c, vaddr=0x40080000
+[10:12:15.320] [esp32] [INF] start=0x40082ec0
+[10:12:15.323] [0;32mI (1154) cpu_start: Pro cpu up.[0m
+[10:12:15.326] [0;32mI (1154) cpu_start: Starting app cpu, entry point is 0x4008147c[0m
+[10:12:15.329] [0;32mI (1139) cpu_start: App cpu up.[0m
+[10:12:15.335] [0;32mI (1171) cpu_start: Pro cpu start user code[0m
+[10:12:15.341] [0;32mI (1171) cpu_start: cpu freq: 160000000[0m
+[10:12:15.346] [0;32mI (1171) cpu_start: Application information:[0m
+[10:12:15.352] [0;32mI (1175) cpu_start: Project name:     door_controller[0m
+[10:12:15.358] [0;32mI (1181) cpu_start: App version:      3723971-dirty[0m
+[10:12:15.364] [0;32mI (1187) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:12:15.369] [0;32mI (1193) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:12:15.374] [0;32mI (1199) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:12:15.384] [0;32mI (1205) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:12:15.390] [0;32mI (1212) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:12:15.395] [0;32mI (1218) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:12:15.402] [0;32mI (1224) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:12:15.408] [0;32mI (1231) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:12:15.413] [0;32mI (1237) heap_init: At 40096E2C len 000091D4 (36 KiB): IRAM[0m
+[10:12:15.419] [0;32mI (1244) spi_flash: detected chip: generic[0m
+[10:12:15.423] [0;32mI (1248) spi_flash: flash io: dio[0m
+[10:12:15.429] [0;32mI (1254) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:12:15.435] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:12:15.446] assertion "it != NULL" failed: file "C:/Users/michael/esp/esp-idf/components/app_update/esp_ota_ops.c", line 563, function: esp_ota_get_running_partition
+[10:12:15.446] 
+[10:12:15.452] abort() was called at PC 0x401545eb on core 0
+[10:12:15.452] 
+[10:12:15.469] Backtrace:0x4008950b:0x3ffbada0 0x40089cdd:0x3ffbadc0 0x40090d06:0x3ffbade0 0x401545eb:0x3ffbae50 0x400e0437:0x3ffbae80 0x400dae6c:0x3ffbaea0 0x400d9e01:0x3ffbaee0 0x4016f171:0x3ffbaf10 0x4008d22d:0x3ffbaf30
+[10:12:15.469] 
+[10:12:15.470] 
+[10:12:15.474] ELF file SHA256: 0000000000000000
+[10:12:15.475] 
+[10:12:15.475] Rebooting...
+[10:12:15.480] ets Jul 29 2019 12:21:46
+[10:12:15.480] 
+[10:12:15.482] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:12:15.485] configsip: 0, SPIWP:0xee
+[10:12:15.492] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:12:15.493] mode:DIO, clock div:2
+[10:12:15.496] load:0x3fffa5b0,len:5532
+[10:12:15.497] ho 0 tail 12 room 4
+[10:12:15.499] load:0x40093000,len:23908
+[10:12:15.501] load:0x4009b800,len:6656
+[10:12:15.504] entry 0x40093488
+[10:12:15.510] [esp32] [INF] [boot] chip revision: 3
+[10:12:15.515] [esp32] [INF] Enabling RNG early entropy source...
+[10:12:15.521] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:12:15.527] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:15.533] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:12:15.539] [esp32] [INF] Boot source: primary slot
+[10:12:15.540] [esp32] [INF] Swap type: none

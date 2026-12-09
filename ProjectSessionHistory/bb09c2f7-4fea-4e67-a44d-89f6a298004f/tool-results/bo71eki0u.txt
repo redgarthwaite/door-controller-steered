@@ -1,0 +1,789 @@
+Capturing from COM3 at 115200 baud for 15s...
+[10:16:43.862] ets Jul 29 2019 12:21:46
+[10:16:43.862] 
+[10:16:43.868] rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:16:43.870] configsip: 0, SPIWP:0xee
+[10:16:43.874] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:16:43.876] mode:DIO, clock div:2
+[10:16:43.878] load:0x3fffa5b0,len:5532
+[10:16:43.878] ho 0 tail 12 room 4
+[10:16:43.883] load:0x40093000,len:23908
+[10:16:43.885] load:0x4009b800,len:6656
+[10:16:43.887] entry 0x40093488
+[10:16:43.894] [esp32] [INF] [boot] chip revision: 3
+[10:16:43.897] [esp32] [INF] Enabling RNG early entropy source...
+[10:16:43.903] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:16:43.911] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:43.916] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:43.921] [esp32] [INF] Boot source: primary slot
+[10:16:43.923] [esp32] [INF] Swap type: none
+[10:16:44.981] [esp32] [INF] Disabling RNG early entropy source...
+[10:16:44.985] [esp32] [INF] br_image_off = 0x10000
+[10:16:44.989] [esp32] [INF] ih_hdr_size = 0x20
+[10:16:44.993] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:16:45.002] [esp32] [INF] DRAM segment: start=0x16e04, size=0x444c, vaddr=0x3ffb0000
+[10:16:45.008] [esp32] [INF] IRAM segment: start=0x40, size=0x16dc4, vaddr=0x40080000
+[10:16:45.011] [esp32] [INF] start=0x40082e98
+[10:16:45.015] [0;32mI (1150) cpu_start: Pro cpu up.[0m
+[10:16:45.019] [0;32mI (1150) cpu_start: Starting app cpu, entry point is 0x40081478[0m
+[10:16:45.023] [0;32mI (0) cpu_start: App cpu up.[0m
+[10:16:45.031] [0;32mI (1167) cpu_start: Pro cpu start user code[0m
+[10:16:45.036] [0;32mI (1167) cpu_start: cpu freq: 160000000[0m
+[10:16:45.039] [0;32mI (1167) cpu_start: Application information:[0m
+[10:16:45.047] [0;32mI (1172) cpu_start: Project name:     door_controller[0m
+[10:16:45.050] [0;32mI (1177) cpu_start: App version:      3723971-dirty[0m
+[10:16:45.056] [0;32mI (1183) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:16:45.064] [0;32mI (1189) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:16:45.069] [0;32mI (1195) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:16:45.079] [0;32mI (1201) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:16:45.083] [0;32mI (1208) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:16:45.089] [0;32mI (1214) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:16:45.097] [0;32mI (1220) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:16:45.100] [0;32mI (1227) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:16:45.106] [0;32mI (1233) heap_init: At 40096DC4 len 0000923C (36 KiB): IRAM[0m
+[10:16:45.112] [0;32mI (1240) spi_flash: detected chip: generic[0m
+[10:16:45.118] [0;32mI (1244) spi_flash: flash io: dio[0m
+[10:16:45.123] [0;32mI (1250) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:16:45.128] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:16:45.134] [0;32mI (1266) mcuboot: =========================================[0m
+[10:16:45.139] [0;32mI (1271) mcuboot:   Door Controller v1.0.0[0m
+[10:16:45.145] [0;32mI (1276) mcuboot:   Bootloader: MCUboot v1.10.0[0m
+[10:16:45.150] [0;32mI (1281) mcuboot:   Slot: primary @ 0x10000[0m
+[10:16:45.156] [0;32mI (1286) mcuboot:   Trailer: no magic (fresh flash)[0m
+[10:16:45.160] [0;32mI (1291) mcuboot: =========================================[0m
+[10:16:45.168] [0;32mI (1298) mcuboot: No MCUboot trailer magic — fresh flash, nothing to confirm[0m
+[10:16:45.178] [0;32mI (1306) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[10:16:45.184] [0;32mI (1307) presence: LD2410c UART initialized (baud=256000, RX=GPIO16, TX=GPIO17)[0m
+[10:16:45.190] [0;32mI (1325) wifi_init: rx ba win: 6[0m
+[10:16:45.194] [0;32mI (1327) wifi_init: tcpip mbox: 32[0m
+[10:16:45.196] [0;32mI (1331) wifi_init: udp mbox: 6[0m
+[10:16:45.199] [0;32mI (1334) wifi_init: tcp mbox: 6[0m
+[10:16:45.206] [0;32mI (1338) wifi_init: tcp tx win: 5744[0m
+[10:16:45.212] [0;32mI (1343) wifi_init: tcp rx win: 5744[0m
+[10:16:45.214] [0;32mI (1347) wifi_init: tcp mss: 1440[0m
+[10:16:45.217] [0;32mI (1351) wifi_init: WiFi IRAM OP enabled[0m
+[10:16:45.223] [0;32mI (1355) wifi_init: WiFi RX IRAM OP enabled[0m
+[10:16:45.231] ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x40087918
+[10:16:45.235] file: "../main/app_main.c" line 59
+[10:16:45.235] func: wifi_init
+[10:16:45.239] expression: esp_wifi_init(&cfg)
+[10:16:45.239] 
+[10:16:45.239] abort() was called at PC 0x4008791b on core 0
+[10:16:45.241] 
+[10:16:45.256] Backtrace:0x400894a3:0x3ffbaca0 0x40089c75:0x3ffbacc0 0x40090c9e:0x3ffbace0 0x4008791b:0x3ffbad50 0x400dad90:0x3ffbad70 0x400dafea:0x3ffbaee0 0x4016e289:0x3ffbaf10 0x4008d1c5:0x3ffbaf30
+[10:16:45.256] 
+[10:16:45.256] 
+[10:16:45.264] ELF file SHA256: 0000000000000000
+[10:16:45.264] 
+[10:16:45.264] Rebooting...
+[10:16:45.268] ets Jul 29 2019 12:21:46
+[10:16:45.268] 
+[10:16:45.274] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:16:45.274] configsip: 0, SPIWP:0xee
+[10:16:45.279] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:16:45.281] mode:DIO, clock div:2
+[10:16:45.285] load:0x3fffa5b0,len:5532
+[10:16:45.285] ho 0 tail 12 room 4
+[10:16:45.290] load:0x40093000,len:23908
+[10:16:45.290] load:0x4009b800,len:6656
+[10:16:45.294] entry 0x40093488
+[10:16:45.299] [esp32] [INF] [boot] chip revision: 3
+[10:16:45.304] [esp32] [INF] Enabling RNG early entropy source...
+[10:16:45.309] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:16:45.315] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:45.321] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:45.328] [esp32] [INF] Boot source: primary slot
+[10:16:45.330] [esp32] [INF] Swap type: none
+[10:16:46.386] [esp32] [INF] Disabling RNG early entropy source...
+[10:16:46.388] [esp32] [INF] br_image_off = 0x10000
+[10:16:46.390] [esp32] [INF] ih_hdr_size = 0x20
+[10:16:46.396] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:16:46.403] [esp32] [INF] DRAM segment: start=0x16e04, size=0x444c, vaddr=0x3ffb0000
+[10:16:46.407] [esp32] [INF] IRAM segment: start=0x40, size=0x16dc4, vaddr=0x40080000
+[10:16:46.415] [esp32] [INF] start=0x40082e98
+[10:16:46.421] [0;32mI (1150) cpu_start: Pro cpu up.[0m
+[10:16:46.426] [0;32mI (1150) cpu_start: Starting app cpu, entry point is 0x40081478[0m
+[10:16:46.433] [0;32mI (1135) cpu_start: App cpu up.[0m
+[10:16:46.437] [0;32mI (1167) cpu_start: Pro cpu start user code[0m
+[10:16:46.443] [0;32mI (1167) cpu_start: cpu freq: 160000000[0m
+[10:16:46.449] [0;32mI (1167) cpu_start: Application information:[0m
+[10:16:46.452] [0;32mI (1172) cpu_start: Project name:     door_controller[0m
+[10:16:46.457] [0;32mI (1177) cpu_start: App version:      3723971-dirty[0m
+[10:16:46.465] [0;32mI (1183) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:16:46.469] [0;32mI (1189) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:16:46.474] [0;32mI (1195) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:16:46.485] [0;32mI (1201) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:16:46.491] [0;32mI (1208) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:16:46.496] [0;32mI (1214) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:16:46.502] [0;32mI (1220) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:16:46.507] [0;32mI (1227) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:16:46.515] [0;32mI (1233) heap_init: At 40096DC4 len 0000923C (36 KiB): IRAM[0m
+[10:16:46.519] [0;32mI (1241) spi_flash: detected chip: generic[0m
+[10:16:46.525] [0;32mI (1244) spi_flash: flash io: dio[0m
+[10:16:46.530] [0;32mI (1250) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:16:46.535] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:16:46.541] [0;32mI (1266) mcuboot: =========================================[0m
+[10:16:46.547] [0;32mI (1271) mcuboot:   Door Controller v1.0.0[0m
+[10:16:46.552] [0;32mI (1276) mcuboot:   Bootloader: MCUboot v1.10.0[0m
+[10:16:46.557] [0;32mI (1281) mcuboot:   Slot: primary @ 0x10000[0m
+[10:16:46.563] [0;32mI (1286) mcuboot:   Trailer: no magic (fresh flash)[0m
+[10:16:46.568] [0;32mI (1291) mcuboot: =========================================[0m
+[10:16:46.574] [0;32mI (1298) mcuboot: No MCUboot trailer magic — fresh flash, nothing to confirm[0m
+[10:16:46.585] [0;32mI (1306) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[10:16:46.591] [0;32mI (1307) presence: LD2410c UART initialized (baud=256000, RX=GPIO16, TX=GPIO17)[0m
+[10:16:46.597] [0;32mI (1325) wifi_init: rx ba win: 6[0m
+[10:16:46.602] [0;32mI (1327) wifi_init: tcpip mbox: 32[0m
+[10:16:46.604] [0;32mI (1331) wifi_init: udp mbox: 6[0m
+[10:16:46.607] [0;32mI (1334) wifi_init: tcp mbox: 6[0m
+[10:16:46.614] [0;32mI (1338) wifi_init: tcp tx win: 5744[0m
+[10:16:46.618] [0;32mI (1343) wifi_init: tcp rx win: 5744[0m
+[10:16:46.620] [0;32mI (1347) wifi_init: tcp mss: 1440[0m
+[10:16:46.624] [0;32mI (1351) wifi_init: WiFi IRAM OP enabled[0m
+[10:16:46.629] [0;32mI (1355) wifi_init: WiFi RX IRAM OP enabled[0m
+[10:16:46.635] ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x40087918
+[10:16:46.641] file: "../main/app_main.c" line 59
+[10:16:46.641] func: wifi_init
+[10:16:46.647] expression: esp_wifi_init(&cfg)
+[10:16:46.647] 
+[10:16:46.648] abort() was called at PC 0x4008791b on core 0
+[10:16:46.649] 
+[10:16:46.665] Backtrace:0x400894a3:0x3ffbaca0 0x40089c75:0x3ffbacc0 0x40090c9e:0x3ffbace0 0x4008791b:0x3ffbad50 0x400dad90:0x3ffbad70 0x400dafea:0x3ffbaee0 0x4016e289:0x3ffbaf10 0x4008d1c5:0x3ffbaf30
+[10:16:46.665] 
+[10:16:46.665] 
+[10:16:46.669] ELF file SHA256: 0000000000000000
+[10:16:46.669] 
+[10:16:46.669] Rebooting...
+[10:16:46.675] ets Jul 29 2019 12:21:46
+[10:16:46.675] 
+[10:16:46.680] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:16:46.682] configsip: 0, SPIWP:0xee
+[10:16:46.686] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:16:46.688] mode:DIO, clock div:2
+[10:16:46.692] load:0x3fffa5b0,len:5532
+[10:16:46.692] ho 0 tail 12 room 4
+[10:16:46.696] load:0x40093000,len:23908
+[10:16:46.697] load:0x4009b800,len:6656
+[10:16:46.699] entry 0x40093488
+[10:16:46.705] [esp32] [INF] [boot] chip revision: 3
+[10:16:46.711] [esp32] [INF] Enabling RNG early entropy source...
+[10:16:46.716] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:16:46.722] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:46.728] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:46.735] [esp32] [INF] Boot source: primary slot
+[10:16:46.737] [esp32] [INF] Swap type: none
+[10:16:47.792] [esp32] [INF] Disabling RNG early entropy source...
+[10:16:47.794] [esp32] [INF] br_image_off = 0x10000
+[10:16:47.798] [esp32] [INF] ih_hdr_size = 0x20
+[10:16:47.802] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:16:47.810] [esp32] [INF] DRAM segment: start=0x16e04, size=0x444c, vaddr=0x3ffb0000
+[10:16:47.816] [esp32] [INF] IRAM segment: start=0x40, size=0x16dc4, vaddr=0x40080000
+[10:16:47.822] [esp32] [INF] start=0x40082e98
+[10:16:47.828] [0;32mI (1150) cpu_start: Pro cpu up.[0m
+[10:16:47.836] [0;32mI (1150) cpu_start: Starting app cpu, entry point is 0x40081478[0m
+[10:16:47.838] [0;32mI (1135) cpu_start: App cpu up.[0m
+[10:16:47.842] [0;32mI (1167) cpu_start: Pro cpu start user code[0m
+[10:16:47.848] [0;32mI (1167) cpu_start: cpu freq: 160000000[0m
+[10:16:47.853] [0;32mI (1167) cpu_start: Application information:[0m
+[10:16:47.859] [0;32mI (1172) cpu_start: Project name:     door_controller[0m
+[10:16:47.866] [0;32mI (1177) cpu_start: App version:      3723971-dirty[0m
+[10:16:47.870] [0;32mI (1183) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:16:47.875] [0;32mI (1189) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:16:47.883] [0;32mI (1195) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:16:47.892] [0;32mI (1201) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:16:47.897] [0;32mI (1208) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:16:47.903] [0;32mI (1214) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:16:47.909] [0;32mI (1220) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:16:47.916] [0;32mI (1227) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:16:47.920] [0;32mI (1233) heap_init: At 40096DC4 len 0000923C (36 KiB): IRAM[0m
+[10:16:47.925] [0;32mI (1241) spi_flash: detected chip: generic[0m
+[10:16:47.931] [0;32mI (1244) spi_flash: flash io: dio[0m
+[10:16:47.936] [0;32mI (1250) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:16:47.942] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:16:47.947] [0;32mI (1266) mcuboot: =========================================[0m
+[10:16:47.953] [0;32mI (1271) mcuboot:   Door Controller v1.0.0[0m
+[10:16:47.959] [0;32mI (1276) mcuboot:   Bootloader: MCUboot v1.10.0[0m
+[10:16:47.965] [0;32mI (1281) mcuboot:   Slot: primary @ 0x10000[0m
+[10:16:47.969] [0;32mI (1286) mcuboot:   Trailer: no magic (fresh flash)[0m
+[10:16:47.975] [0;32mI (1291) mcuboot: =========================================[0m
+[10:16:47.983] [0;32mI (1298) mcuboot: No MCUboot trailer magic — fresh flash, nothing to confirm[0m
+[10:16:47.992] [0;32mI (1306) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[10:16:47.999] [0;32mI (1307) presence: LD2410c UART initialized (baud=256000, RX=GPIO16, TX=GPIO17)[0m
+[10:16:48.003] [0;32mI (1325) wifi_init: rx ba win: 6[0m
+[10:16:48.008] [0;32mI (1327) wifi_init: tcpip mbox: 32[0m
+[10:16:48.011] [0;32mI (1331) wifi_init: udp mbox: 6[0m
+[10:16:48.016] [0;32mI (1334) wifi_init: tcp mbox: 6[0m
+[10:16:48.018] [0;32mI (1338) wifi_init: tcp tx win: 5744[0m
+[10:16:48.025] [0;32mI (1343) wifi_init: tcp rx win: 5744[0m
+[10:16:48.025] [0;32mI (1347) wifi_init: tcp mss: 1440[0m
+[10:16:48.032] [0;32mI (1351) wifi_init: WiFi IRAM OP enabled[0m
+[10:16:48.036] [0;32mI (1355) wifi_init: WiFi RX IRAM OP enabled[0m
+[10:16:48.042] ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x40087918
+[10:16:48.047] file: "../main/app_main.c" line 59
+[10:16:48.049] func: wifi_init
+[10:16:48.053] expression: esp_wifi_init(&cfg)
+[10:16:48.053] 
+[10:16:48.055] abort() was called at PC 0x4008791b on core 0
+[10:16:48.055] 
+[10:16:48.070] Backtrace:0x400894a3:0x3ffbaca0 0x40089c75:0x3ffbacc0 0x40090c9e:0x3ffbace0 0x4008791b:0x3ffbad50 0x400dad90:0x3ffbad70 0x400dafea:0x3ffbaee0 0x4016e289:0x3ffbaf10 0x4008d1c5:0x3ffbaf30
+[10:16:48.072] 
+[10:16:48.072] 
+[10:16:48.076] ELF file SHA256: 0000000000000000
+[10:16:48.076] 
+[10:16:48.076] Rebooting...
+[10:16:48.081] ets Jul 29 2019 12:21:46
+[10:16:48.081] 
+[10:16:48.087] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:16:48.087] configsip: 0, SPIWP:0xee
+[10:16:48.093] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:16:48.093] mode:DIO, clock div:2
+[10:16:48.098] load:0x3fffa5b0,len:5532
+[10:16:48.100] ho 0 tail 12 room 4
+[10:16:48.103] load:0x40093000,len:23908
+[10:16:48.103] load:0x4009b800,len:6656
+[10:16:48.107] entry 0x40093488
+[10:16:48.112] [esp32] [INF] [boot] chip revision: 3
+[10:16:48.118] [esp32] [INF] Enabling RNG early entropy source...
+[10:16:48.124] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:16:48.129] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:48.135] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:48.142] [esp32] [INF] Boot source: primary slot
+[10:16:48.144] [esp32] [INF] Swap type: none
+[10:16:49.200] [esp32] [INF] Disabling RNG early entropy source...
+[10:16:49.203] [esp32] [INF] br_image_off = 0x10000
+[10:16:49.208] [esp32] [INF] ih_hdr_size = 0x20
+[10:16:49.212] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:16:49.217] [esp32] [INF] DRAM segment: start=0x16e04, size=0x444c, vaddr=0x3ffb0000
+[10:16:49.219] [esp32] [INF] IRAM segment: start=0x40, size=0x16dc4, vaddr=0x40080000
+[10:16:49.227] [esp32] [INF] start=0x40082e98
+[10:16:49.233] [0;32mI (1150) cpu_start: Pro cpu up.[0m
+[10:16:49.238] [0;32mI (1150) cpu_start: Starting app cpu, entry point is 0x40081478[0m
+[10:16:49.243] [0;32mI (1135) cpu_start: App cpu up.[0m
+[10:16:49.251] [0;32mI (1167) cpu_start: Pro cpu start user code[0m
+[10:16:49.254] [0;32mI (1167) cpu_start: cpu freq: 160000000[0m
+[10:16:49.260] [0;32mI (1167) cpu_start: Application information:[0m
+[10:16:49.267] [0;32mI (1172) cpu_start: Project name:     door_controller[0m
+[10:16:49.271] [0;32mI (1177) cpu_start: App version:      3723971-dirty[0m
+[10:16:49.276] [0;32mI (1183) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:16:49.282] [0;32mI (1189) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:16:49.288] [0;32mI (1195) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:16:49.298] [0;32mI (1201) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:16:49.304] [0;32mI (1208) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:16:49.309] [0;32mI (1214) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:16:49.315] [0;32mI (1220) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:16:49.321] [0;32mI (1227) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:16:49.326] [0;32mI (1233) heap_init: At 40096DC4 len 0000923C (36 KiB): IRAM[0m
+[10:16:49.333] [0;32mI (1241) spi_flash: detected chip: generic[0m
+[10:16:49.338] [0;32mI (1244) spi_flash: flash io: dio[0m
+[10:16:49.344] [0;32mI (1250) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:16:49.349] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:16:49.354] [0;32mI (1266) mcuboot: =========================================[0m
+[10:16:49.360] [0;32mI (1271) mcuboot:   Door Controller v1.0.0[0m
+[10:16:49.365] [0;32mI (1276) mcuboot:   Bootloader: MCUboot v1.10.0[0m
+[10:16:49.371] [0;32mI (1281) mcuboot:   Slot: primary @ 0x10000[0m
+[10:16:49.376] [0;32mI (1286) mcuboot:   Trailer: no magic (fresh flash)[0m
+[10:16:49.382] [0;32mI (1291) mcuboot: =========================================[0m
+[10:16:49.388] [0;32mI (1298) mcuboot: No MCUboot trailer magic — fresh flash, nothing to confirm[0m
+[10:16:49.399] [0;32mI (1306) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[10:16:49.404] [0;32mI (1307) presence: LD2410c UART initialized (baud=256000, RX=GPIO16, TX=GPIO17)[0m
+[10:16:49.410] [0;32mI (1325) wifi_init: rx ba win: 6[0m
+[10:16:49.416] [0;32mI (1327) wifi_init: tcpip mbox: 32[0m
+[10:16:49.416] [0;32mI (1331) wifi_init: udp mbox: 6[0m
+[10:16:49.421] [0;32mI (1334) wifi_init: tcp mbox: 6[0m
+[10:16:49.426] [0;32mI (1338) wifi_init: tcp tx win: 5744[0m
+[10:16:49.432] [0;32mI (1343) wifi_init: tcp rx win: 5744[0m
+[10:16:49.434] [0;32mI (1347) wifi_init: tcp mss: 1440[0m
+[10:16:49.438] [0;32mI (1351) wifi_init: WiFi IRAM OP enabled[0m
+[10:16:49.443] [0;32mI (1355) wifi_init: WiFi RX IRAM OP enabled[0m
+[10:16:49.451] ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x40087918
+[10:16:49.454] file: "../main/app_main.c" line 59
+[10:16:49.454] func: wifi_init
+[10:16:49.460] expression: esp_wifi_init(&cfg)
+[10:16:49.460] 
+[10:16:49.460] abort() was called at PC 0x4008791b on core 0
+[10:16:49.460] 
+[10:16:49.477] Backtrace:0x400894a3:0x3ffbaca0 0x40089c75:0x3ffbacc0 0x40090c9e:0x3ffbace0 0x4008791b:0x3ffbad50 0x400dad90:0x3ffbad70 0x400dafea:0x3ffbaee0 0x4016e289:0x3ffbaf10 0x4008d1c5:0x3ffbaf30
+[10:16:49.477] 
+[10:16:49.477] 
+[10:16:49.482] ELF file SHA256: 0000000000000000
+[10:16:49.482] 
+[10:16:49.484] Rebooting...
+[10:16:49.488] ets Jul 29 2019 12:21:46
+[10:16:49.488] 
+[10:16:49.494] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:16:49.494] configsip: 0, SPIWP:0xee
+[10:16:49.500] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:16:49.500] mode:DIO, clock div:2
+[10:16:49.505] load:0x3fffa5b0,len:5532
+[10:16:49.505] ho 0 tail 12 room 4
+[10:16:49.509] load:0x40093000,len:23908
+[10:16:49.509] load:0x4009b800,len:6656
+[10:16:49.514] entry 0x40093488
+[10:16:49.519] [esp32] [INF] [boot] chip revision: 3
+[10:16:49.525] [esp32] [INF] Enabling RNG early entropy source...
+[10:16:49.530] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:16:49.536] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:49.541] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:49.549] [esp32] [INF] Boot source: primary slot
+[10:16:49.551] [esp32] [INF] Swap type: none
+[10:16:50.605] [esp32] [INF] Disabling RNG early entropy source...
+[10:16:50.609] [esp32] [INF] br_image_off = 0x10000
+[10:16:50.611] [esp32] [INF] ih_hdr_size = 0x20
+[10:16:50.617] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:16:50.623] [esp32] [INF] DRAM segment: start=0x16e04, size=0x444c, vaddr=0x3ffb0000
+[10:16:50.629] [esp32] [INF] IRAM segment: start=0x40, size=0x16dc4, vaddr=0x40080000
+[10:16:50.635] [esp32] [INF] start=0x40082e98
+[10:16:50.641] [0;32mI (1150) cpu_start: Pro cpu up.[0m
+[10:16:50.646] [0;32mI (1150) cpu_start: Starting app cpu, entry point is 0x40081478[0m
+[10:16:50.651] [0;32mI (1135) cpu_start: App cpu up.[0m
+[10:16:50.657] [0;32mI (1167) cpu_start: Pro cpu start user code[0m
+[10:16:50.663] [0;32mI (1167) cpu_start: cpu freq: 160000000[0m
+[10:16:50.668] [0;32mI (1167) cpu_start: Application information:[0m
+[10:16:50.672] [0;32mI (1172) cpu_start: Project name:     door_controller[0m
+[10:16:50.678] [0;32mI (1177) cpu_start: App version:      3723971-dirty[0m
+[10:16:50.685] [0;32mI (1183) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:16:50.691] [0;32mI (1189) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:16:50.696] [0;32mI (1195) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:16:50.706] [0;32mI (1201) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:16:50.711] [0;32mI (1208) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:16:50.718] [0;32mI (1214) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:16:50.722] [0;32mI (1220) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:16:50.728] [0;32mI (1227) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:16:50.735] [0;32mI (1233) heap_init: At 40096DC4 len 0000923C (36 KiB): IRAM[0m
+[10:16:50.741] [0;32mI (1241) spi_flash: detected chip: generic[0m
+[10:16:50.744] [0;32mI (1244) spi_flash: flash io: dio[0m
+[10:16:50.751] [0;32mI (1250) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:16:50.756] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:16:50.761] [0;32mI (1266) mcuboot: =========================================[0m
+[10:16:50.766] [0;32mI (1271) mcuboot:   Door Controller v1.0.0[0m
+[10:16:50.772] [0;32mI (1276) mcuboot:   Bootloader: MCUboot v1.10.0[0m
+[10:16:50.778] [0;32mI (1281) mcuboot:   Slot: primary @ 0x10000[0m
+[10:16:50.783] [0;32mI (1286) mcuboot:   Trailer: no magic (fresh flash)[0m
+[10:16:50.789] [0;32mI (1291) mcuboot: =========================================[0m
+[10:16:50.797] [0;32mI (1298) mcuboot: No MCUboot trailer magic — fresh flash, nothing to confirm[0m
+[10:16:50.806] [0;32mI (1306) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[10:16:50.813] [0;32mI (1307) presence: LD2410c UART initialized (baud=256000, RX=GPIO16, TX=GPIO17)[0m
+[10:16:50.818] [0;32mI (1325) wifi_init: rx ba win: 6[0m
+[10:16:50.822] [0;32mI (1327) wifi_init: tcpip mbox: 32[0m
+[10:16:50.824] [0;32mI (1331) wifi_init: udp mbox: 6[0m
+[10:16:50.828] [0;32mI (1334) wifi_init: tcp mbox: 6[0m
+[10:16:50.833] [0;32mI (1338) wifi_init: tcp tx win: 5744[0m
+[10:16:50.839] [0;32mI (1343) wifi_init: tcp rx win: 5744[0m
+[10:16:50.839] [0;32mI (1347) wifi_init: tcp mss: 1440[0m
+[10:16:50.845] [0;32mI (1351) wifi_init: WiFi IRAM OP enabled[0m
+[10:16:50.851] [0;32mI (1355) wifi_init: WiFi RX IRAM OP enabled[0m
+[10:16:50.856] ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x40087918
+[10:16:50.861] file: "../main/app_main.c" line 59
+[10:16:50.861] func: wifi_init
+[10:16:50.866] expression: esp_wifi_init(&cfg)
+[10:16:50.866] 
+[10:16:50.868] abort() was called at PC 0x4008791b on core 0
+[10:16:50.868] 
+[10:16:50.885] Backtrace:0x400894a3:0x3ffbaca0 0x40089c75:0x3ffbacc0 0x40090c9e:0x3ffbace0 0x4008791b:0x3ffbad50 0x400dad90:0x3ffbad70 0x400dafea:0x3ffbaee0 0x4016e289:0x3ffbaf10 0x4008d1c5:0x3ffbaf30
+[10:16:50.885] 
+[10:16:50.885] 
+[10:16:50.890] ELF file SHA256: 0000000000000000
+[10:16:50.890] 
+[10:16:50.890] Rebooting...
+[10:16:50.896] ets Jul 29 2019 12:21:46
+[10:16:50.896] 
+[10:16:50.900] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:16:50.902] configsip: 0, SPIWP:0xee
+[10:16:50.906] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:16:50.908] mode:DIO, clock div:2
+[10:16:50.912] load:0x3fffa5b0,len:5532
+[10:16:50.912] ho 0 tail 12 room 4
+[10:16:50.916] load:0x40093000,len:23908
+[10:16:50.918] load:0x4009b800,len:6656
+[10:16:50.920] entry 0x40093488
+[10:16:50.926] [esp32] [INF] [boot] chip revision: 3
+[10:16:50.932] [esp32] [INF] Enabling RNG early entropy source...
+[10:16:50.937] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:16:50.943] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:50.950] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:50.955] [esp32] [INF] Boot source: primary slot
+[10:16:50.957] [esp32] [INF] Swap type: none
+[10:16:52.011] [esp32] [INF] Disabling RNG early entropy source...
+[10:16:52.014] [esp32] [INF] br_image_off = 0x10000
+[10:16:52.020] [esp32] [INF] ih_hdr_size = 0x20
+[10:16:52.027] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:16:52.031] [esp32] [INF] DRAM segment: start=0x16e04, size=0x444c, vaddr=0x3ffb0000
+[10:16:52.037] [esp32] [INF] IRAM segment: start=0x40, size=0x16dc4, vaddr=0x40080000
+[10:16:52.040] [esp32] [INF] start=0x40082e98
+[10:16:52.048] [0;32mI (1150) cpu_start: Pro cpu up.[0m
+[10:16:52.054] [0;32mI (1150) cpu_start: Starting app cpu, entry point is 0x40081478[0m
+[10:16:52.056] [0;32mI (1135) cpu_start: App cpu up.[0m
+[10:16:52.064] [0;32mI (1167) cpu_start: Pro cpu start user code[0m
+[10:16:52.068] [0;32mI (1167) cpu_start: cpu freq: 160000000[0m
+[10:16:52.073] [0;32mI (1167) cpu_start: Application information:[0m
+[10:16:52.079] [0;32mI (1172) cpu_start: Project name:     door_controller[0m
+[10:16:52.086] [0;32mI (1177) cpu_start: App version:      3723971-dirty[0m
+[10:16:52.092] [0;32mI (1183) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:16:52.098] [0;32mI (1189) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:16:52.102] [0;32mI (1195) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:16:52.112] [0;32mI (1201) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:16:52.117] [0;32mI (1208) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:16:52.123] [0;32mI (1214) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:16:52.129] [0;32mI (1220) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:16:52.137] [0;32mI (1227) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:16:52.142] [0;32mI (1233) heap_init: At 40096DC4 len 0000923C (36 KiB): IRAM[0m
+[10:16:52.146] [0;32mI (1241) spi_flash: detected chip: generic[0m
+[10:16:52.152] [0;32mI (1244) spi_flash: flash io: dio[0m
+[10:16:52.157] [0;32mI (1250) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:16:52.162] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:16:52.169] [0;32mI (1266) mcuboot: =========================================[0m
+[10:16:52.173] [0;32mI (1271) mcuboot:   Door Controller v1.0.0[0m
+[10:16:52.179] [0;32mI (1276) mcuboot:   Bootloader: MCUboot v1.10.0[0m
+[10:16:52.184] [0;32mI (1281) mcuboot:   Slot: primary @ 0x10000[0m
+[10:16:52.190] [0;32mI (1286) mcuboot:   Trailer: no magic (fresh flash)[0m
+[10:16:52.195] [0;32mI (1291) mcuboot: =========================================[0m
+[10:16:52.202] [0;32mI (1298) mcuboot: No MCUboot trailer magic — fresh flash, nothing to confirm[0m
+[10:16:52.212] [0;32mI (1306) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[10:16:52.221] [0;32mI (1307) presence: LD2410c UART initialized (baud=256000, RX=GPIO16, TX=GPIO17)[0m
+[10:16:52.223] [0;32mI (1325) wifi_init: rx ba win: 6[0m
+[10:16:52.229] [0;32mI (1327) wifi_init: tcpip mbox: 32[0m
+[10:16:52.231] [0;32mI (1331) wifi_init: udp mbox: 6[0m
+[10:16:52.235] [0;32mI (1334) wifi_init: tcp mbox: 6[0m
+[10:16:52.240] [0;32mI (1338) wifi_init: tcp tx win: 5744[0m
+[10:16:52.246] [0;32mI (1343) wifi_init: tcp rx win: 5744[0m
+[10:16:52.248] [0;32mI (1347) wifi_init: tcp mss: 1440[0m
+[10:16:52.252] [0;32mI (1351) wifi_init: WiFi IRAM OP enabled[0m
+[10:16:52.257] [0;32mI (1355) wifi_init: WiFi RX IRAM OP enabled[0m
+[10:16:52.264] ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x40087918
+[10:16:52.269] file: "../main/app_main.c" line 59
+[10:16:52.269] func: wifi_init
+[10:16:52.273] expression: esp_wifi_init(&cfg)
+[10:16:52.273] 
+[10:16:52.275] abort() was called at PC 0x4008791b on core 0
+[10:16:52.275] 
+[10:16:52.292] Backtrace:0x400894a3:0x3ffbaca0 0x40089c75:0x3ffbacc0 0x40090c9e:0x3ffbace0 0x4008791b:0x3ffbad50 0x400dad90:0x3ffbad70 0x400dafea:0x3ffbaee0 0x4016e289:0x3ffbaf10 0x4008d1c5:0x3ffbaf30
+[10:16:52.292] 
+[10:16:52.292] 
+[10:16:52.296] ELF file SHA256: 0000000000000000
+[10:16:52.296] 
+[10:16:52.296] Rebooting...
+[10:16:52.301] ets Jul 29 2019 12:21:46
+[10:16:52.301] 
+[10:16:52.307] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:16:52.307] configsip: 0, SPIWP:0xee
+[10:16:52.313] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:16:52.313] mode:DIO, clock div:2
+[10:16:52.319] load:0x3fffa5b0,len:5532
+[10:16:52.319] ho 0 tail 12 room 4
+[10:16:52.323] load:0x40093000,len:23908
+[10:16:52.323] load:0x4009b800,len:6656
+[10:16:52.327] entry 0x40093488
+[10:16:52.334] [esp32] [INF] [boot] chip revision: 3
+[10:16:52.339] [esp32] [INF] Enabling RNG early entropy source...
+[10:16:52.344] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:16:52.350] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:52.356] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:52.362] [esp32] [INF] Boot source: primary slot
+[10:16:52.364] [esp32] [INF] Swap type: none
+[10:16:53.422] [esp32] [INF] Disabling RNG early entropy source...
+[10:16:53.426] [esp32] [INF] br_image_off = 0x10000
+[10:16:53.428] [esp32] [INF] ih_hdr_size = 0x20
+[10:16:53.432] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:16:53.437] [esp32] [INF] DRAM segment: start=0x16e04, size=0x444c, vaddr=0x3ffb0000
+[10:16:53.444] [esp32] [INF] IRAM segment: start=0x40, size=0x16dc4, vaddr=0x40080000
+[10:16:53.448] [esp32] [INF] start=0x40082e98
+[10:16:53.455] [0;32mI (1150) cpu_start: Pro cpu up.[0m
+[10:16:53.461] [0;32mI (1150) cpu_start: Starting app cpu, entry point is 0x40081478[0m
+[10:16:53.465] [0;32mI (1135) cpu_start: App cpu up.[0m
+[10:16:53.472] [0;32mI (1167) cpu_start: Pro cpu start user code[0m
+[10:16:53.477] [0;32mI (1167) cpu_start: cpu freq: 160000000[0m
+[10:16:53.483] [0;32mI (1167) cpu_start: Application information:[0m
+[10:16:53.489] [0;32mI (1172) cpu_start: Project name:     door_controller[0m
+[10:16:53.493] [0;32mI (1177) cpu_start: App version:      3723971-dirty[0m
+[10:16:53.499] [0;32mI (1183) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:16:53.503] [0;32mI (1189) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:16:53.508] [0;32mI (1195) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:16:53.518] [0;32mI (1201) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:16:53.525] [0;32mI (1208) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:16:53.530] [0;32mI (1214) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:16:53.536] [0;32mI (1220) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:16:53.542] [0;32mI (1227) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:16:53.548] [0;32mI (1233) heap_init: At 40096DC4 len 0000923C (36 KiB): IRAM[0m
+[10:16:53.554] [0;32mI (1241) spi_flash: detected chip: generic[0m
+[10:16:53.558] [0;32mI (1244) spi_flash: flash io: dio[0m
+[10:16:53.564] [0;32mI (1250) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:16:53.568] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:16:53.575] [0;32mI (1266) mcuboot: =========================================[0m
+[10:16:53.580] [0;32mI (1271) mcuboot:   Door Controller v1.0.0[0m
+[10:16:53.586] [0;32mI (1276) mcuboot:   Bootloader: MCUboot v1.10.0[0m
+[10:16:53.590] [0;32mI (1281) mcuboot:   Slot: primary @ 0x10000[0m
+[10:16:53.597] [0;32mI (1286) mcuboot:   Trailer: no magic (fresh flash)[0m
+[10:16:53.603] [0;32mI (1291) mcuboot: =========================================[0m
+[10:16:53.608] [0;32mI (1298) mcuboot: No MCUboot trailer magic — fresh flash, nothing to confirm[0m
+[10:16:53.619] [0;32mI (1306) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[10:16:53.625] [0;32mI (1307) presence: LD2410c UART initialized (baud=256000, RX=GPIO16, TX=GPIO17)[0m
+[10:16:53.630] [0;32mI (1325) wifi_init: rx ba win: 6[0m
+[10:16:53.636] [0;32mI (1327) wifi_init: tcpip mbox: 32[0m
+[10:16:53.638] [0;32mI (1331) wifi_init: udp mbox: 6[0m
+[10:16:53.642] [0;32mI (1334) wifi_init: tcp mbox: 6[0m
+[10:16:53.647] [0;32mI (1338) wifi_init: tcp tx win: 5744[0m
+[10:16:53.653] [0;32mI (1343) wifi_init: tcp rx win: 5744[0m
+[10:16:53.654] [0;32mI (1347) wifi_init: tcp mss: 1440[0m
+[10:16:53.658] [0;32mI (1351) wifi_init: WiFi IRAM OP enabled[0m
+[10:16:53.664] [0;32mI (1355) wifi_init: WiFi RX IRAM OP enabled[0m
+[10:16:53.671] ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x40087918
+[10:16:53.675] file: "../main/app_main.c" line 59
+[10:16:53.675] func: wifi_init
+[10:16:53.681] expression: esp_wifi_init(&cfg)
+[10:16:53.681] 
+[10:16:53.683] abort() was called at PC 0x4008791b on core 0
+[10:16:53.683] 
+[10:16:53.699] Backtrace:0x400894a3:0x3ffbaca0 0x40089c75:0x3ffbacc0 0x40090c9e:0x3ffbace0 0x4008791b:0x3ffbad50 0x400dad90:0x3ffbad70 0x400dafea:0x3ffbaee0 0x4016e289:0x3ffbaf10 0x4008d1c5:0x3ffbaf30
+[10:16:53.699] 
+[10:16:53.699] 
+[10:16:53.704] ELF file SHA256: 0000000000000000
+[10:16:53.704] 
+[10:16:53.704] Rebooting...
+[10:16:53.709] ets Jul 29 2019 12:21:46
+[10:16:53.709] 
+[10:16:53.714] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:16:53.714] configsip: 0, SPIWP:0xee
+[10:16:53.720] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:16:53.720] mode:DIO, clock div:2
+[10:16:53.726] load:0x3fffa5b0,len:5532
+[10:16:53.726] ho 0 tail 12 room 4
+[10:16:53.730] load:0x40093000,len:23908
+[10:16:53.730] load:0x4009b800,len:6656
+[10:16:53.734] entry 0x40093488
+[10:16:53.740] [esp32] [INF] [boot] chip revision: 3
+[10:16:53.745] [esp32] [INF] Enabling RNG early entropy source...
+[10:16:53.751] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:16:53.757] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:53.762] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:53.768] [esp32] [INF] Boot source: primary slot
+[10:16:53.770] [esp32] [INF] Swap type: none
+[10:16:54.825] [esp32] [INF] Disabling RNG early entropy source...
+[10:16:54.829] [esp32] [INF] br_image_off = 0x10000
+[10:16:54.831] [esp32] [INF] ih_hdr_size = 0x20
+[10:16:54.837] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:16:54.843] [esp32] [INF] DRAM segment: start=0x16e04, size=0x444c, vaddr=0x3ffb0000
+[10:16:54.849] [esp32] [INF] IRAM segment: start=0x40, size=0x16dc4, vaddr=0x40080000
+[10:16:54.856] [esp32] [INF] start=0x40082e98
+[10:16:54.860] [0;32mI (1150) cpu_start: Pro cpu up.[0m
+[10:16:54.865] [0;32mI (1150) cpu_start: Starting app cpu, entry point is 0x40081478[0m
+[10:16:54.871] [0;32mI (1135) cpu_start: App cpu up.[0m
+[10:16:54.876] [0;32mI (1167) cpu_start: Pro cpu start user code[0m
+[10:16:54.882] [0;32mI (1167) cpu_start: cpu freq: 160000000[0m
+[10:16:54.888] [0;32mI (1167) cpu_start: Application information:[0m
+[10:16:54.893] [0;32mI (1172) cpu_start: Project name:     door_controller[0m
+[10:16:54.898] [0;32mI (1177) cpu_start: App version:      3723971-dirty[0m
+[10:16:54.905] [0;32mI (1183) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:16:54.909] [0;32mI (1189) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:16:54.915] [0;32mI (1195) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:16:54.926] [0;32mI (1201) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:16:54.931] [0;32mI (1208) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:16:54.937] [0;32mI (1214) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:16:54.943] [0;32mI (1220) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:16:54.948] [0;32mI (1227) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:16:54.954] [0;32mI (1233) heap_init: At 40096DC4 len 0000923C (36 KiB): IRAM[0m
+[10:16:54.961] [0;32mI (1241) spi_flash: detected chip: generic[0m
+[10:16:54.965] [0;32mI (1244) spi_flash: flash io: dio[0m
+[10:16:54.970] [0;32mI (1250) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:16:54.976] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:16:54.982] [0;32mI (1266) mcuboot: =========================================[0m
+[10:16:54.988] [0;32mI (1271) mcuboot:   Door Controller v1.0.0[0m
+[10:16:54.993] [0;32mI (1276) mcuboot:   Bootloader: MCUboot v1.10.0[0m
+[10:16:54.997] [0;32mI (1281) mcuboot:   Slot: primary @ 0x10000[0m
+[10:16:55.004] [0;32mI (1286) mcuboot:   Trailer: no magic (fresh flash)[0m
+[10:16:55.009] [0;32mI (1291) mcuboot: =========================================[0m
+[10:16:55.016] [0;32mI (1298) mcuboot: No MCUboot trailer magic — fresh flash, nothing to confirm[0m
+[10:16:55.026] [0;32mI (1306) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[10:16:55.033] [0;32mI (1307) presence: LD2410c UART initialized (baud=256000, RX=GPIO16, TX=GPIO17)[0m
+[10:16:55.038] [0;32mI (1325) wifi_init: rx ba win: 6[0m
+[10:16:55.043] [0;32mI (1327) wifi_init: tcpip mbox: 32[0m
+[10:16:55.045] [0;32mI (1331) wifi_init: udp mbox: 6[0m
+[10:16:55.048] [0;32mI (1334) wifi_init: tcp mbox: 6[0m
+[10:16:55.052] [0;32mI (1338) wifi_init: tcp tx win: 5744[0m
+[10:16:55.059] [0;32mI (1343) wifi_init: tcp rx win: 5744[0m
+[10:16:55.061] [0;32mI (1347) wifi_init: tcp mss: 1440[0m
+[10:16:55.065] [0;32mI (1351) wifi_init: WiFi IRAM OP enabled[0m
+[10:16:55.071] [0;32mI (1355) wifi_init: WiFi RX IRAM OP enabled[0m
+[10:16:55.076] ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x40087918
+[10:16:55.082] file: "../main/app_main.c" line 59
+[10:16:55.082] func: wifi_init
+[10:16:55.086] expression: esp_wifi_init(&cfg)
+[10:16:55.086] 
+[10:16:55.088] abort() was called at PC 0x4008791b on core 0
+[10:16:55.088] 
+[10:16:55.105] Backtrace:0x400894a3:0x3ffbaca0 0x40089c75:0x3ffbacc0 0x40090c9e:0x3ffbace0 0x4008791b:0x3ffbad50 0x400dad90:0x3ffbad70 0x400dafea:0x3ffbaee0 0x4016e289:0x3ffbaf10 0x4008d1c5:0x3ffbaf30
+[10:16:55.105] 
+[10:16:55.105] 
+[10:16:55.110] ELF file SHA256: 0000000000000000
+[10:16:55.110] 
+[10:16:55.110] Rebooting...
+[10:16:55.116] ets Jul 29 2019 12:21:46
+[10:16:55.116] 
+[10:16:55.120] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:16:55.122] configsip: 0, SPIWP:0xee
+[10:16:55.127] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:16:55.129] mode:DIO, clock div:2
+[10:16:55.132] load:0x3fffa5b0,len:5532
+[10:16:55.132] ho 0 tail 12 room 4
+[10:16:55.137] load:0x40093000,len:23908
+[10:16:55.138] load:0x4009b800,len:6656
+[10:16:55.141] entry 0x40093488
+[10:16:55.147] [esp32] [INF] [boot] chip revision: 3
+[10:16:55.153] [esp32] [INF] Enabling RNG early entropy source...
+[10:16:55.157] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:16:55.163] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:55.170] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:55.175] [esp32] [INF] Boot source: primary slot
+[10:16:55.177] [esp32] [INF] Swap type: none
+[10:16:56.233] [esp32] [INF] Disabling RNG early entropy source...
+[10:16:56.237] [esp32] [INF] br_image_off = 0x10000
+[10:16:56.238] [esp32] [INF] ih_hdr_size = 0x20
+[10:16:56.242] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:16:56.251] [esp32] [INF] DRAM segment: start=0x16e04, size=0x444c, vaddr=0x3ffb0000
+[10:16:56.255] [esp32] [INF] IRAM segment: start=0x40, size=0x16dc4, vaddr=0x40080000
+[10:16:56.261] [esp32] [INF] start=0x40082e98
+[10:16:56.267] [0;32mI (1150) cpu_start: Pro cpu up.[0m
+[10:16:56.273] [0;32mI (1150) cpu_start: Starting app cpu, entry point is 0x40081478[0m
+[10:16:56.277] [0;32mI (1135) cpu_start: App cpu up.[0m
+[10:16:56.283] [0;32mI (1167) cpu_start: Pro cpu start user code[0m
+[10:16:56.290] [0;32mI (1167) cpu_start: cpu freq: 160000000[0m
+[10:16:56.294] [0;32mI (1167) cpu_start: Application information:[0m
+[10:16:56.300] [0;32mI (1172) cpu_start: Project name:     door_controller[0m
+[10:16:56.304] [0;32mI (1177) cpu_start: App version:      3723971-dirty[0m
+[10:16:56.311] [0;32mI (1183) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:16:56.318] [0;32mI (1189) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:16:56.323] [0;32mI (1195) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:16:56.333] [0;32mI (1201) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:16:56.339] [0;32mI (1208) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:16:56.343] [0;32mI (1214) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:16:56.350] [0;32mI (1220) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:16:56.356] [0;32mI (1227) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:16:56.361] [0;32mI (1233) heap_init: At 40096DC4 len 0000923C (36 KiB): IRAM[0m
+[10:16:56.367] [0;32mI (1241) spi_flash: detected chip: generic[0m
+[10:16:56.371] [0;32mI (1244) spi_flash: flash io: dio[0m
+[10:16:56.377] [0;32mI (1250) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:16:56.383] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:16:56.388] [0;32mI (1266) mcuboot: =========================================[0m
+[10:16:56.394] [0;32mI (1271) mcuboot:   Door Controller v1.0.0[0m
+[10:16:56.400] [0;32mI (1276) mcuboot:   Bootloader: MCUboot v1.10.0[0m
+[10:16:56.405] [0;32mI (1281) mcuboot:   Slot: primary @ 0x10000[0m
+[10:16:56.411] [0;32mI (1286) mcuboot:   Trailer: no magic (fresh flash)[0m
+[10:16:56.416] [0;32mI (1291) mcuboot: =========================================[0m
+[10:16:56.421] [0;32mI (1298) mcuboot: No MCUboot trailer magic — fresh flash, nothing to confirm[0m
+[10:16:56.433] [0;32mI (1306) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[10:16:56.440] [0;32mI (1307) presence: LD2410c UART initialized (baud=256000, RX=GPIO16, TX=GPIO17)[0m
+[10:16:56.444] [0;32mI (1325) wifi_init: rx ba win: 6[0m
+[10:16:56.450] [0;32mI (1327) wifi_init: tcpip mbox: 32[0m
+[10:16:56.450] [0;32mI (1331) wifi_init: udp mbox: 6[0m
+[10:16:56.455] [0;32mI (1334) wifi_init: tcp mbox: 6[0m
+[10:16:56.461] [0;32mI (1338) wifi_init: tcp tx win: 5744[0m
+[10:16:56.466] [0;32mI (1343) wifi_init: tcp rx win: 5744[0m
+[10:16:56.466] [0;32mI (1347) wifi_init: tcp mss: 1440[0m
+[10:16:56.471] [0;32mI (1351) wifi_init: WiFi IRAM OP enabled[0m
+[10:16:56.477] [0;32mI (1355) wifi_init: WiFi RX IRAM OP enabled[0m
+[10:16:56.483] ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x40087918
+[10:16:56.489] file: "../main/app_main.c" line 59
+[10:16:56.489] func: wifi_init
+[10:16:56.494] expression: esp_wifi_init(&cfg)
+[10:16:56.494] 
+[10:16:56.496] abort() was called at PC 0x4008791b on core 0
+[10:16:56.496] 
+[10:16:56.513] Backtrace:0x400894a3:0x3ffbaca0 0x40089c75:0x3ffbacc0 0x40090c9e:0x3ffbace0 0x4008791b:0x3ffbad50 0x400dad90:0x3ffbad70 0x400dafea:0x3ffbaee0 0x4016e289:0x3ffbaf10 0x4008d1c5:0x3ffbaf30
+[10:16:56.513] 
+[10:16:56.513] 
+[10:16:56.517] ELF file SHA256: 0000000000000000
+[10:16:56.517] 
+[10:16:56.519] Rebooting...
+[10:16:56.522] ets Jul 29 2019 12:21:46
+[10:16:56.522] 
+[10:16:56.528] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:16:56.528] configsip: 0, SPIWP:0xee
+[10:16:56.533] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:16:56.535] mode:DIO, clock div:2
+[10:16:56.538] load:0x3fffa5b0,len:5532
+[10:16:56.540] ho 0 tail 12 room 4
+[10:16:56.544] load:0x40093000,len:23908
+[10:16:56.544] load:0x4009b800,len:6656
+[10:16:56.548] entry 0x40093488
+[10:16:56.555] [esp32] [INF] [boot] chip revision: 3
+[10:16:56.559] [esp32] [INF] Enabling RNG early entropy source...
+[10:16:56.564] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:16:56.572] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:56.575] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:56.583] [esp32] [INF] Boot source: primary slot
+[10:16:56.585] [esp32] [INF] Swap type: none
+[10:16:57.639] [esp32] [INF] Disabling RNG early entropy source...
+[10:16:57.639] [esp32] [INF] br_image_off = 0x10000
+[10:16:57.639] [esp32] [INF] ih_hdr_size = 0x20
+[10:16:57.649] [esp32] [INF] Loading image 0 - slot 0 from flash, area id: 1
+[10:16:57.656] [esp32] [INF] DRAM segment: start=0x16e04, size=0x444c, vaddr=0x3ffb0000
+[10:16:57.656] [esp32] [INF] IRAM segment: start=0x40, size=0x16dc4, vaddr=0x40080000
+[10:16:57.666] [esp32] [INF] start=0x40082e98
+[10:16:57.673] [0;32mI (1150) cpu_start: Pro cpu up.[0m
+[10:16:57.677] [0;32mI (1150) cpu_start: Starting app cpu, entry point is 0x40081478[0m
+[10:16:57.677] [0;32mI (1135) cpu_start: App cpu up.[0m
+[10:16:57.689] [0;32mI (1167) cpu_start: Pro cpu start user code[0m
+[10:16:57.689] [0;32mI (1167) cpu_start: cpu freq: 160000000[0m
+[10:16:57.699] [0;32mI (1167) cpu_start: Application information:[0m
+[10:16:57.705] [0;32mI (1172) cpu_start: Project name:     door_controller[0m
+[10:16:57.705] [0;32mI (1177) cpu_start: App version:      3723971-dirty[0m
+[10:16:57.715] [0;32mI (1183) cpu_start: Compile time:     Dec  9 2026 09:59:22[0m
+[10:16:57.722] [0;32mI (1189) cpu_start: ELF file SHA256:  0000000000000000...[0m
+[10:16:57.722] [0;32mI (1195) cpu_start: ESP-IDF:          v4.3-dirty[0m
+[10:16:57.739] [0;32mI (1201) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[10:16:57.739] [0;32mI (1208) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[10:16:57.749] [0;32mI (1214) heap_init: At 3FFB8248 len 00027DB8 (159 KiB): DRAM[0m
+[10:16:57.755] [0;32mI (1220) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[10:16:57.755] [0;32mI (1227) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[10:16:57.765] [0;32mI (1233) heap_init: At 40096DC4 len 0000923C (36 KiB): IRAM[0m
+[10:16:57.772] [0;32mI (1241) spi_flash: detected chip: generic[0m
+[10:16:57.778] [0;32mI (1244) spi_flash: flash io: dio[0m
+[10:16:57.778] [0;32mI (1250) cpu_start: Starting scheduler on PRO CPU.[0m
+[10:16:57.790] [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+[10:16:57.792] [0;32mI (1266) mcuboot: =========================================[0m
+[10:16:57.792] [0;32mI (1271) mcuboot:   Door Controller v1.0.0[0m
+[10:16:57.805] [0;32mI (1276) mcuboot:   Bootloader: MCUboot v1.10.0[0m
+[10:16:57.805] [0;32mI (1281) mcuboot:   Slot: primary @ 0x10000[0m
+[10:16:57.815] [0;32mI (1286) mcuboot:   Trailer: no magic (fresh flash)[0m
+[10:16:57.822] [0;32mI (1291) mcuboot: =========================================[0m
+[10:16:57.822] [0;32mI (1298) mcuboot: No MCUboot trailer magic — fresh flash, nothing to confirm[0m
+[10:16:57.839] [0;32mI (1306) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[10:16:57.839] [0;32mI (1307) presence: LD2410c UART initialized (baud=256000, RX=GPIO16, TX=GPIO17)[0m
+[10:16:57.849] [0;32mI (1325) wifi_init: rx ba win: 6[0m
+[10:16:57.855] [0;32mI (1327) wifi_init: tcpip mbox: 32[0m
+[10:16:57.855] [0;32mI (1331) wifi_init: udp mbox: 6[0m
+[10:16:57.855] [0;32mI (1334) wifi_init: tcp mbox: 6[0m
+[10:16:57.865] [0;32mI (1338) wifi_init: tcp tx win: 5744[0m
+[10:16:57.872] [0;32mI (1343) wifi_init: tcp rx win: 5744[0m
+[10:16:57.872] [0;32mI (1347) wifi_init: tcp mss: 1440[0m
+[10:16:57.878] [0;32mI (1351) wifi_init: WiFi IRAM OP enabled[0m
+[10:16:57.878] [0;32mI (1355) wifi_init: WiFi RX IRAM OP enabled[0m
+[10:16:57.889] ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x40087918
+[10:16:57.889] file: "../main/app_main.c" line 59
+[10:16:57.889] func: wifi_init
+[10:16:57.899] expression: esp_wifi_init(&cfg)
+[10:16:57.899] 
+[10:16:57.899] abort() was called at PC 0x4008791b on core 0
+[10:16:57.899] 
+[10:16:57.916] Backtrace:0x400894a3:0x3ffbaca0 0x40089c75:0x3ffbacc0 0x40090c9e:0x3ffbace0 0x4008791b:0x3ffbad50 0x400dad90:0x3ffbad70 0x400dafea:0x3ffbaee0 0x4016e289:0x3ffbaf10 0x4008d1c5:0x3ffbaf30
+[10:16:57.916] 
+[10:16:57.916] 
+[10:16:57.922] ELF file SHA256: 0000000000000000
+[10:16:57.922] 
+[10:16:57.922] Rebooting...
+[10:16:57.922] ets Jul 29 2019 12:21:46
+[10:16:57.922] 
+[10:16:57.932] rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+[10:16:57.932] configsip: 0, SPIWP:0xee
+[10:16:57.939] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[10:16:57.939] mode:DIO, clock div:2
+[10:16:57.939] load:0x3fffa5b0,len:5532
+[10:16:57.939] ho 0 tail 12 room 4
+[10:16:57.949] load:0x40093000,len:23908
+[10:16:57.949] load:0x4009b800,len:6656
+[10:16:57.955] entry 0x40093488
+[10:16:57.956] [esp32] [INF] [boot] chip revision: 3
+[10:16:57.966] [esp32] [INF] Enabling RNG early entropy source...
+[10:16:57.971] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:16:57.975] [esp32] [INF] Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:57.979] [esp32] [INF] Scratch: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3
+[10:16:57.990] [esp32] [INF] Boot source: primary slot
+[10:16:57.991] [esp32] [INF] Swap type: none
