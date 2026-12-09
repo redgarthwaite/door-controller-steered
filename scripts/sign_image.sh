@@ -32,7 +32,7 @@ imgtool sign \
     --version "$VERSION" \
     --header-size 0x20 \
     --pad-header \
-    --slot-size 0x1E0000 \
+    --slot-size 0x1C0000 \
     "$INPUT" "$OUTPUT"
 
 echo "Signed image written to: $OUTPUT"

@@ -69,6 +69,21 @@ if [ -f "$PROJECT_DIR/host/package.json" ]; then
     STATUS_OK+=("Host deps")
 fi
 
+# MCUboot
+MCUBOOT_DIR="${MCUBOOT_PATH:-$HOME/esp/mcuboot}"
+if [ -d "$MCUBOOT_DIR" ]; then
+    echo "[OK] MCUboot found at $MCUBOOT_DIR"
+    STATUS_OK+=("MCUboot")
+else
+    echo "[INSTALL] Cloning MCUboot ..."
+    git clone https://github.com/mcu-tools/mcuboot.git "$MCUBOOT_DIR"
+    cd "$MCUBOOT_DIR"
+    git submodule update --init --recursive
+    cd "$PROJECT_DIR"
+    echo "[OK] MCUboot cloned"
+    STATUS_OK+=("MCUboot")
+fi
+
 # Signing key
 mkdir -p "$KEYS_DIR"
 if [ -f "$KEYS_DIR/signing-key.pem" ]; then
