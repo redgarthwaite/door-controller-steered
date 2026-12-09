@@ -1,0 +1,4 @@
+{
+  "allowed_uids": ["AABBCCDD", "11223344"],
+  "default_unlock_time": 5
+}
