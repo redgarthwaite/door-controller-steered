@@ -1,0 +1,28 @@
+menu "Door Controller Configuration"
+
+    config WIFI_SSID
+        string "WiFi SSID"
+        default "myssid"
+
+    config WIFI_PASSWORD
+        string "WiFi Password"
+        default "mypassword"
+
+    config MQTT_BROKER_URI
+        string "MQTT Broker URI"
+        default "mqtt://192.168.1.100:1883"
+
+    config WS_SERVER_URI
+        string "WebSocket Server URI"
+        default "ws://192.168.1.100:3000/ws"
+
+    config SNTP_SERVER
+        string "SNTP Server"
+        default "pool.ntp.org"
+
+    config UNLOCK_TIME_DEFAULT
+        int "Default unlock time (seconds)"
+        default 5
+        range 1 30
+
+endmenu

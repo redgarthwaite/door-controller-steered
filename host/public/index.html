@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Door Controller Dashboard</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    min-height: 100vh;
+  }
+
+  header {
+    background: #16213e;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #0f3460;
+  }
+
+  header h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #e94560;
+  }
+
+  #ws-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #888;
+  }
+
+  #ws-indicator .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #555;
+    transition: background 0.3s;
+  }
+
+  #ws-indicator.connected .dot { background: #4ade80; }
+  #ws-indicator.disconnected .dot { background: #ef4444; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: #16213e;
+    border: 1px solid #0f3460;
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .card h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    margin-bottom: 14px;
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .status-badge .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .status-badge.online { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
+  .status-badge.online .dot { background: #4ade80; animation: pulse 2s infinite; }
+  .status-badge.offline { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+  .status-badge.offline .dot { background: #ef4444; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .fw-version {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 13px;
+    color: #888;
+  }
+
+  .distance-display {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .distance-value {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 56px;
+    font-weight: 700;
+    color: #e94560;
+    line-height: 1;
+  }
+
+  .distance-unit {
+    font-size: 20px;
+    color: #888;
+    margin-left: 4px;
+  }
+
+  .distance-label {
+    font-size: 13px;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  #presence-chart {
+    width: 100%;
+    height: 150px;
+    border-radius: 6px;
+    background: #0f1729;
+  }
+
+  .door-state-display {
+    text-align: center;
+  }
+
+  .door-state-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+  }
+
+  .door-state-text {
+    font-size: 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .door-state-text.locked { color: #4ade80; }
+  .door-state-text.unlocked { color: #e94560; }
+
+  .countdown {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 18px;
+    color: #fbbf24;
+    margin-top: 8px;
+  }
+
+  .log-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    background: #0f1729;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  .log-entry .uid {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-weight: 600;
+  }
+
+  .log-entry .decision {
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  .log-entry .decision.grant { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
+  .log-entry .decision.deny { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+
+  .log-entry .time {
+    color: #666;
+    font-size: 12px;
+  }
+
+  .log-empty {
+    text-align: center;
+    color: #555;
+    padding: 20px;
+    font-size: 14px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-unlock {
+    background: #e94560;
+    color: white;
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+  }
+
+  .btn-unlock:hover:not(:disabled) { background: #d63851; }
+
+  .allow-list-container { display: flex; flex-direction: column; gap: 10px; }
+
+  .allow-list-items { display: flex; flex-direction: column; gap: 6px; }
+
+  .allow-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0f1729;
+    padding: 8px 12px;
+    border-radius: 6px;
+  }
+
+  .allow-item .uid {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 14px;
+  }
+
+  .allow-item .btn-remove {
+    background: none;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0 4px;
+    line-height: 1;
+  }
+
+  .allow-item .btn-remove:hover { color: #ff6b6b; }
+
+  .add-uid-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .add-uid-row input {
+    flex: 1;
+    padding: 8px 12px;
+    background: #0f1729;
+    border: 1px solid #0f3460;
+    border-radius: 6px;
+    color: #e0e0e0;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .add-uid-row input:focus { border-color: #e94560; }
+
+  .btn-add {
+    background: #0f3460;
+    color: #e0e0e0;
+    padding: 8px 16px;
+  }
+
+  .btn-add:hover:not(:disabled) { background: #1a4a7a; }
+
+  .unlock-time-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #888;
+  }
+
+  .unlock-time-row input {
+    width: 60px;
+    padding: 6px 8px;
+    background: #0f1729;
+    border: 1px solid #0f3460;
+    border-radius: 6px;
+    color: #e0e0e0;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+  }
+
+  .unlock-time-row input:focus { border-color: #e94560; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Door Controller</h1>
+  <div id="ws-indicator" class="disconnected">
+    <span class="dot"></span>
+    <span id="ws-status-text">Dashboard disconnected</span>
+  </div>
+</header>
+
+<div class="grid">
+
+  <div class="card">
+    <h2>Device Status</h2>
+    <div class="status-row">
+      <div id="device-status" class="status-badge offline">
+        <span class="dot"></span>
+        <span id="status-text">Offline</span>
+      </div>
+      <span id="fw-version" class="fw-version"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Door State</h2>
+    <div class="door-state-display">
+      <div id="door-icon" class="door-state-icon">&#128274;</div>
+      <div id="door-text" class="door-state-text locked">Locked</div>
+      <div id="door-countdown" class="countdown"></div>
+    </div>
+  </div>
+
+  <div class="card" style="grid-column: 1 / -1;">
+    <h2>Presence Sensor</h2>
+    <div class="distance-display">
+      <span id="distance-value" class="distance-value">---</span>
+      <span class="distance-unit">cm</span>
+      <div class="distance-label">Target distance</div>
+    </div>
+    <canvas id="presence-chart"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>Access Log</h2>
+    <div id="access-log">
+      <div class="log-empty">No credential reads yet</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Controls</h2>
+    <button id="btn-unlock" class="btn btn-unlock" disabled>Manual Unlock</button>
+  </div>
+
+  <div class="card">
+    <h2>Allow List</h2>
+    <div class="allow-list-container">
+      <div id="allow-list-items" class="allow-list-items"></div>
+      <div class="add-uid-row">
+        <input type="text" id="new-uid" placeholder="Enter UID (hex)" maxlength="16">
+        <button id="btn-add-uid" class="btn btn-add">Add</button>
+      </div>
+      <div class="unlock-time-row">
+        <label>Unlock time:</label>
+        <input type="number" id="unlock-time" min="1" max="60" value="5">
+        <span>seconds</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
