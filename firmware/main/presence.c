@@ -39,6 +39,9 @@ void presence_task(void *arg)
     ESP_ERROR_CHECK(uart_driver_install(LD2410_UART, BUF_SIZE, BUF_SIZE,
                                         0, NULL, 0));
 
+    ESP_LOGI(TAG, "LD2410c UART initialized (baud=%d, RX=GPIO%d, TX=GPIO%d)",
+             LD2410_BAUD, LD2410_RX_PIN, LD2410_TX_PIN);
+
     uint8_t buf[BUF_SIZE];
     parse_state_t state = WAIT_HEADER;
     uint8_t header_idx = 0;
@@ -46,6 +49,8 @@ void presence_task(void *arg)
     uint8_t frame_data[64];
     uint16_t data_idx = 0;
     uint8_t footer_idx = 0;
+    uint32_t frame_count = 0;
+    TickType_t last_log = 0;
 
     while (1) {
         int len = uart_read_bytes(LD2410_UART, buf, sizeof(buf),
@@ -123,6 +128,12 @@ void presence_task(void *arg)
                             } else {
                                 presence_detected = false;
                             }
+                        }
+                        frame_count++;
+                        if (xTaskGetTickCount() - last_log > pdMS_TO_TICKS(5000)) {
+                            ESP_LOGI(TAG, "frames=%u dist=%ucm detected=%d",
+                                     frame_count, presence_distance_cm, presence_detected);
+                            last_log = xTaskGetTickCount();
                         }
                         state = WAIT_HEADER;
                     }

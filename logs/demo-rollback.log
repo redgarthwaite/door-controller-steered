@@ -1,0 +1,48 @@
+MCUboot Rollback Demo: unconfirmed v3 reverts to v1
+=====================================================
+Date: 2026-12-09
+Setup: Erased flash, flashed MCUboot + v1 (primary) + v3-noconfirm (secondary)
+v3 was built with CONFIG_CONFIRM_IMAGE_ON_BOOT disabled
+
+=== BOOT 1: v3 boots via swap but does NOT confirm itself ===
+
+[10:50:44.746] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:50:44.753] [esp32] [INF] Primary image: magic=good, swap_type=0x2, copy_done=0x3, image_ok=0x3
+[10:50:44.764] [esp32] [INF] Boot source: primary slot
+[10:50:44.767] [esp32] [INF] Starting swap using scratch algorithm.
+[10:50:54.653] I (9959) mcuboot: =========================================
+[10:50:54.659] I (9960) mcuboot:   Door Controller v3.0.0
+[10:50:54.665] I (9961) mcuboot:   Bootloader: MCUboot v1.10.0
+[10:50:54.670] I (9966) mcuboot:   Slot: primary @ 0x10000
+[10:50:54.675] I (9971) mcuboot:   image_ok=unconfirmed copy_done=yes
+[10:50:54.682] I (9976) mcuboot: =========================================
+[10:50:54.688] W (9983) app_main: Image is NOT confirmed — will rollback on next reset
+
+=== BOOT 2: Reset triggers MCUboot revert swap back to v1 ===
+
+[10:51:12.339] [esp32] [INF] *** Booting MCUboot build v1.10.0 ***
+[10:51:12.346] [esp32] [INF] Primary image: magic=good, swap_type=0x4, copy_done=0x3, image_ok=0x3
+[10:51:12.356] [esp32] [INF] Boot source: primary slot
+[10:51:12.359] [esp32] [INF] Starting swap using scratch algorithm.
+[10:51:14.126] I (1858) mcuboot: =========================================
+[10:51:14.127] I (1858) mcuboot:   Door Controller v1.0.0
+[10:51:14.133] I (1859) mcuboot:   Bootloader: MCUboot v1.10.0
+[10:51:14.138] I (1863) mcuboot:   Slot: primary @ 0x10000
+[10:51:14.143] I (1868) mcuboot:   image_ok=confirmed copy_done=yes
+[10:51:14.149] I (1874) mcuboot: =========================================
+[10:51:14.159] I (1881) mcuboot: Image already confirmed (image_ok=0x01)
+
+RESULT: SUCCESS — ROLLBACK COMPLETED
+- Boot 1: MCUboot swapped v3 into primary (~10 seconds)
+  - v3.0.0 booted with image_ok=unconfirmed, copy_done=yes
+  - v3 printed "Image is NOT confirmed — will rollback on next reset"
+  - v3 did NOT call mcuboot_confirm_image()
+- Boot 2: MCUboot detected unconfirmed image (swap_type=0x4 = REVERT)
+  - Revert swap took ~1.6 seconds
+  - v1.0.0 is back, image_ok=confirmed
+  - v1 is the permanent image again
+
+MCUboot swap_type values observed:
+  0x1 = TEST (pending test swap)
+  0x2 = PERM (permanent swap / test initiated)
+  0x4 = REVERT (rolling back unconfirmed image)
