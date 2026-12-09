@@ -120,9 +120,38 @@ static int pn532_read_response(uint8_t *resp, uint8_t resp_size)
     return copy;
 }
 
-static bool pn532_init(void)
+static void pn532_wakeup(void)
 {
-    /* SAMConfiguration: normal mode, timeout 0, use IRQ=no */
+    i2c_cmd_handle_t handle = i2c_cmd_link_create();
+    i2c_master_start(handle);
+    i2c_master_write_byte(handle, (PN532_I2C_ADDR << 1) | I2C_MASTER_WRITE,
+                          true);
+    i2c_master_write_byte(handle, 0x00, true);
+    i2c_master_stop(handle);
+    i2c_master_cmd_begin(PN532_I2C_PORT, handle, pdMS_TO_TICKS(PN532_TIMEOUT_MS));
+    i2c_cmd_link_delete(handle);
+    vTaskDelay(pdMS_TO_TICKS(100));
+}
+
+static bool pn532_get_firmware_version(void)
+{
+    uint8_t cmd[] = {0x02};
+    if (pn532_write_command(cmd, sizeof(cmd)) != ESP_OK)
+        return false;
+    if (!pn532_wait_ready(1000))
+        return false;
+    uint8_t resp[12];
+    int len = pn532_read_response(resp, sizeof(resp));
+    if (len >= 4 && resp[0] == 0x03) {
+        ESP_LOGI(TAG, "PN532 firmware: IC=0x%02X ver=%d.%d",
+                 resp[1], resp[2], resp[3]);
+        return true;
+    }
+    return false;
+}
+
+static bool pn532_sam_config(void)
+{
     uint8_t cmd[] = {0x14, 0x01, 0x00, 0x01};
     if (pn532_write_command(cmd, sizeof(cmd)) != ESP_OK)
         return false;
@@ -130,6 +159,29 @@ static bool pn532_init(void)
         return false;
     uint8_t resp[8];
     return pn532_read_response(resp, sizeof(resp)) >= 0;
+}
+
+static bool pn532_init(void)
+{
+    for (int attempt = 0; attempt < 3; attempt++) {
+        pn532_wakeup();
+
+        if (!pn532_get_firmware_version()) {
+            ESP_LOGW(TAG, "PN532 firmware check failed (attempt %d/3)", attempt + 1);
+            vTaskDelay(pdMS_TO_TICKS(200));
+            continue;
+        }
+
+        if (!pn532_sam_config()) {
+            ESP_LOGW(TAG, "PN532 SAM config failed (attempt %d/3)", attempt + 1);
+            vTaskDelay(pdMS_TO_TICKS(200));
+            continue;
+        }
+
+        ESP_LOGI(TAG, "PN532 initialized successfully");
+        return true;
+    }
+    return false;
 }
 
 void credential_task(void *arg)
@@ -148,10 +200,25 @@ void credential_task(void *arg)
 
     credential_evt_queue = xQueueCreate(4, sizeof(credential_event_t));
 
-    vTaskDelay(pdMS_TO_TICKS(500)); /* let PN532 power up */
+    vTaskDelay(pdMS_TO_TICKS(1000));
+
+    ESP_LOGI(TAG, "Scanning I2C bus...");
+    for (uint8_t addr = 1; addr < 127; addr++) {
+        i2c_cmd_handle_t probe = i2c_cmd_link_create();
+        i2c_master_start(probe);
+        i2c_master_write_byte(probe, (addr << 1) | I2C_MASTER_WRITE, true);
+        i2c_master_stop(probe);
+        esp_err_t ret = i2c_master_cmd_begin(PN532_I2C_PORT, probe,
+                                              pdMS_TO_TICKS(50));
+        i2c_cmd_link_delete(probe);
+        if (ret == ESP_OK) {
+            ESP_LOGI(TAG, "I2C device found at 0x%02X", addr);
+        }
+    }
 
     if (!pn532_init()) {
-        ESP_LOGE(TAG, "PN532 init failed");
+        ESP_LOGE(TAG, "PN532 init failed — check wiring on SDA=%d SCL=%d",
+                 PN532_SDA_PIN, PN532_SCL_PIN);
     }
 
     uint8_t last_uid[7] = {0};
