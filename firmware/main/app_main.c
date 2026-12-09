@@ -26,6 +26,14 @@ static const char *TAG = "app_main";
 
 EventGroupHandle_t app_event_group;
 
+static void sntp_init_time(void)
+{
+    ESP_LOGI(TAG, "Initializing SNTP");
+    sntp_setoperatingmode(SNTP_OPMODE_POLL);
+    sntp_setservername(0, CONFIG_SNTP_SERVER);
+    sntp_init();
+}
+
 static void wifi_event_handler(void *arg, esp_event_base_t base,
                                int32_t id, void *data)
 {
@@ -37,6 +45,7 @@ static void wifi_event_handler(void *arg, esp_event_base_t base,
         ip_event_got_ip_t *event = (ip_event_got_ip_t *)data;
         ESP_LOGI(TAG, "Got IP: " IPSTR, IP2STR(&event->ip_info.ip));
         xEventGroupSetBits(app_event_group, WIFI_CONNECTED_BIT);
+        sntp_init_time();
     }
 }
 
@@ -66,17 +75,7 @@ static void wifi_init(void)
     ESP_ERROR_CHECK(esp_wifi_start());
     ESP_ERROR_CHECK(esp_wifi_connect());
 
-    ESP_LOGI(TAG, "Waiting for Wi-Fi...");
-    xEventGroupWaitBits(app_event_group, WIFI_CONNECTED_BIT,
-                        pdFALSE, pdTRUE, portMAX_DELAY);
-}
-
-static void sntp_init_time(void)
-{
-    ESP_LOGI(TAG, "Initializing SNTP");
-    sntp_setoperatingmode(SNTP_OPMODE_POLL);
-    sntp_setservername(0, CONFIG_SNTP_SERVER);
-    sntp_init();
+    ESP_LOGI(TAG, "Wi-Fi started (connecting in background)");
 }
 
 void app_main(void)
@@ -100,14 +99,14 @@ void app_main(void)
     }
 #endif
 
-    wifi_init();
-    sntp_init_time();
-
     led_cmd_queue = xQueueCreate(8, sizeof(led_cmd_t));
 
     xTaskCreate(presence_task, "presence", 4096, NULL, 5, NULL);
     xTaskCreate(credential_task, "credential", 4096, NULL, 5, NULL);
+    xTaskCreate(led_mgr_task, "led_mgr", 2048, NULL, 4, NULL);
+
+    wifi_init();
+
     xTaskCreate(mqtt_task, "mqtt", 8192, NULL, 5, NULL);
     xTaskCreate(ws_task, "websocket", 8192, NULL, 5, NULL);
-    xTaskCreate(led_mgr_task, "led_mgr", 2048, NULL, 4, NULL);
 }
