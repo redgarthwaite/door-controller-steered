@@ -15,7 +15,7 @@ idf_component_register(
              esp_websocket_client
              esp_http_client
              json
-             esp_sntp
+             lwip
              bootloader_support
              app_update
 )

@@ -74,9 +74,9 @@ static void wifi_init(void)
 static void sntp_init_time(void)
 {
     ESP_LOGI(TAG, "Initializing SNTP");
-    esp_sntp_setoperationmode(SNTP_OPMODE_POLL);
-    esp_sntp_setservername(0, CONFIG_SNTP_SERVER);
-    esp_sntp_init();
+    sntp_setoperatingmode(SNTP_OPMODE_POLL);
+    sntp_setservername(0, CONFIG_SNTP_SERVER);
+    sntp_init();
 }
 
 static void log_boot_info(void)
@@ -114,7 +114,7 @@ void app_main(void)
 
     xTaskCreate(presence_task, "presence", 4096, NULL, 5, NULL);
     xTaskCreate(credential_task, "credential", 4096, NULL, 5, NULL);
-    xTaskCreate(mqtt_client_task, "mqtt", 8192, NULL, 5, NULL);
-    xTaskCreate(ws_client_task, "websocket", 8192, NULL, 5, NULL);
+    xTaskCreate(mqtt_task, "mqtt", 8192, NULL, 5, NULL);
+    xTaskCreate(ws_task, "websocket", 8192, NULL, 5, NULL);
     xTaskCreate(led_mgr_task, "led_mgr", 2048, NULL, 4, NULL);
 }
