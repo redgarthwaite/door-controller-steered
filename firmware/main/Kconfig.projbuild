@@ -25,4 +25,12 @@ menu "Door Controller Configuration"
         default 5
         range 1 30
 
+    config CONFIRM_IMAGE_ON_BOOT
+        bool "Confirm image on boot (MCUboot)"
+        default y
+        help
+            When enabled, the app confirms itself on boot so MCUboot
+            will not roll back on the next reset. Disable this to build
+            a test image that demonstrates rollback behavior.
+
 endmenu
