@@ -5,6 +5,7 @@ idf_component_register(
          "mqtt_task.c"
          "ws_task.c"
          "led_mgr.c"
+         "mcuboot_util.c"
     INCLUDE_DIRS "."
     REQUIRES driver
              esp_wifi

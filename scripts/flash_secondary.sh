@@ -16,7 +16,7 @@ if [ ! -f "$IMAGE" ]; then
 fi
 
 # Secondary slot (ota_1) offset in the partition table
-SECONDARY_OFFSET=0x1F0000
+SECONDARY_OFFSET=0x1D0000
 
 echo "Flashing $IMAGE to secondary slot at offset $SECONDARY_OFFSET on $PORT ..."
 esptool.py --port "$PORT" write_flash "$SECONDARY_OFFSET" "$IMAGE"

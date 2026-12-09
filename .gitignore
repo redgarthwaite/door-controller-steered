@@ -1,0 +1,17 @@
+# Signing keys — never commit
+keys/
+
+# ESP-IDF build output
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+
+# Node.js
+host/node_modules/
+
+# Mosquitto data
+mosquitto_data/
+
+# OS files
+.DS_Store
+Thumbs.db

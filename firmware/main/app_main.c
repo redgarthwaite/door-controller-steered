@@ -10,10 +10,10 @@
 #include "esp_event.h"
 #include "esp_log.h"
 #include "esp_sntp.h"
-#include "esp_ota_ops.h"
 #include "nvs_flash.h"
 
 #include "version.h"
+#include "mcuboot_util.h"
 #include "led_mgr.h"
 #include "presence.h"
 #include "credential.h"
@@ -79,18 +79,6 @@ static void sntp_init_time(void)
     sntp_init();
 }
 
-static void log_boot_info(void)
-{
-    const esp_app_desc_t *desc = esp_ota_get_app_description();
-    ESP_LOGI(TAG, "=== Door Controller v%s ===", FW_VERSION_STR);
-    ESP_LOGI(TAG, "IDF version: %s", desc->idf_ver);
-    ESP_LOGI(TAG, "Build: %s %s", desc->date, desc->time);
-
-    const esp_partition_t *running = esp_ota_get_running_partition();
-    ESP_LOGI(TAG, "Running from partition: %s @ 0x%lx",
-             running->label, (unsigned long)running->address);
-}
-
 void app_main(void)
 {
     esp_err_t ret = nvs_flash_init();
@@ -102,10 +90,15 @@ void app_main(void)
 
     app_event_group = xEventGroupCreate();
 
-    log_boot_info();
+    mcuboot_log_boot_info();
 
-    // Confirm this image so MCUboot doesn't roll back on next reset
-    esp_ota_mark_app_valid_cancel_rollback();
+#if CONFIG_CONFIRM_IMAGE_ON_BOOT
+    mcuboot_confirm_image();
+#else
+    if (mcuboot_is_pending_verify()) {
+        ESP_LOGW(TAG, "Image is NOT confirmed — will rollback on next reset");
+    }
+#endif
 
     wifi_init();
     sntp_init_time();
