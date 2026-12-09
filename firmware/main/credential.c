@@ -1,5 +1,6 @@
 #include "credential.h"
 #include "driver/i2c.h"
+#include "driver/gpio.h"
 #include "esp_log.h"
 #include <string.h>
 #include <time.h>
@@ -201,6 +202,15 @@ void credential_task(void *arg)
     credential_evt_queue = xQueueCreate(4, sizeof(credential_event_t));
 
     vTaskDelay(pdMS_TO_TICKS(1000));
+
+    /* Check I2C line levels before scan */
+    int sda_level = gpio_get_level(PN532_SDA_PIN);
+    int scl_level = gpio_get_level(PN532_SCL_PIN);
+    ESP_LOGI(TAG, "I2C line levels: SDA(GPIO%d)=%d SCL(GPIO%d)=%d",
+             PN532_SDA_PIN, sda_level, PN532_SCL_PIN, scl_level);
+    if (sda_level == 0 || scl_level == 0) {
+        ESP_LOGW(TAG, "I2C line held LOW — possible short, stuck bus, or missing pull-up");
+    }
 
     ESP_LOGI(TAG, "Scanning I2C bus...");
     for (uint8_t addr = 1; addr < 127; addr++) {
